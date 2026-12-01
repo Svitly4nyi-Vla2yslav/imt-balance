@@ -85,3 +85,6 @@ main>.section:before{content:"";position:absolute;z-index:3;top:-2px;left:0;widt
 }
 @media(min-width:761px) and (max-width:1100px){main{display:block}}
 @media(max-width:760px){body:not(.scrolled-past-hero) .mobile-booking{opacity:0;visibility:hidden;transform:translate(-50%,130%);pointer-events:none}body.scrolled-past-hero .mobile-booking{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .3s,visibility .3s}}
+
+.voucher-note{display:grid;gap:.3rem;margin-top:1rem;padding:.75rem .85rem;border:1px solid #c89a5070;border-radius:.85rem;background:linear-gradient(120deg,#fff8eb,#f3e7d4)}.voucher-note b{font:1rem var(--serif);color:#765221}.voucher-note span{font-size:.7rem;color:#62584b}.voucher-note a{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#805c2a}
+@media(max-width:1100px){.voucher-note{margin-top:.7rem}}
