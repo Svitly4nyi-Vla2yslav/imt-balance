@@ -1,0 +1,61 @@
+/* Align the live page with the approved IMT Balance mockup. */
+.site-header{min-height:94px;padding-inline:clamp(1.5rem,5vw,5.5rem)}
+.brand{gap:1rem;min-width:220px}
+.brand__orbit{width:78px;height:78px;flex:none}
+.brand__orbit img{object-fit:cover}
+.brand__wordmark{font-size:1.28rem;letter-spacing:.18em}
+.brand__wordmark span{font-size:.67rem;letter-spacing:.34em}
+.main-nav{gap:clamp(1rem,2.1vw,2rem);font-family:var(--serif);font-size:.96rem}
+.hero{min-height:calc(100svh - 94px);padding:clamp(4rem,9vh,7rem) clamp(2.5rem,7vw,7.5rem) 8rem}
+.hero__veil{background:linear-gradient(90deg,#090807f5 0%,#090807ea 30%,#090807b8 48%,#09080735 70%,#09080710 100%),linear-gradient(0deg,#090807a8 0%,transparent 42%,#09080750 100%)}
+.hero__content{width:min(48%,710px);margin-top:-1.6rem}
+.hero h1{max-width:100%;font-size:clamp(3.7rem,5.5vw,6.6rem);font-style:italic;font-weight:400;letter-spacing:.015em;text-transform:uppercase;line-height:.98;margin:.2rem 0 .45rem;white-space:nowrap}
+.hero h1:after{content:"";display:block;width:min(78%,450px);height:22px;margin:.45rem 0 .8rem;background:linear-gradient(90deg,#9b6a2a,#ffe8a6,#bf8b3e 68%,transparent);clip-path:polygon(0 45%,42% 45%,47% 0,52% 100%,57% 45%,100% 45%,100% 55%,57% 55%,52% 100%,47% 0,42% 55%,0 55%)}
+.hero__lead{max-width:43rem;font-size:clamp(1.25rem,2vw,1.8rem);font-style:italic;line-height:1.35;margin-bottom:.85rem}
+.hero__copy{max-width:36rem;font:clamp(1rem,1.3vw,1.22rem)/1.55 var(--serif);color:#f3e8d8;margin-bottom:1.45rem}
+.hero__actions .text-link{display:none}
+.hero__actions .button{min-width:310px;justify-content:center;border-color:#e3bd68;background:linear-gradient(110deg,#090807f2,#21190fbb 60%,#090807d9);color:#f3d28a;font:1rem var(--serif);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 25px #c79a4520}
+.hero__actions .button:hover{background:linear-gradient(100deg,#a87831,#f3d58c,#a87831);color:#100c06}
+.hero__portrait-layer{right:13%;bottom:5%;width:min(34vw,520px);height:min(79vh,760px)}
+.hero__table-layer{right:-2%;bottom:-2%;width:min(65vw,1080px);max-height:76vh}
+.hero__table{width:100%;height:auto;object-fit:contain}
+.hero__scroll-note{bottom:2.4rem}
+.flow-line--hero{height:72px;filter:drop-shadow(0 0 8px #f4d184aa)}
+/* Gentle gold contours repeat the mockup's flowing section boundaries. */
+main>.section:before{content:"";position:absolute;z-index:3;top:-2px;left:0;width:100%;height:34px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70'%3E%3Cpath d='M0 35 C220 8 380 64 590 36 S930 7 1100 36 S1320 58 1440 25' fill='none' stroke='%23dfb45e' stroke-width='2'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 0 6px #d4a84e80);opacity:.88;animation:sectionWaveGlow 8s ease-in-out infinite alternate}
+@keyframes sectionWaveGlow{from{opacity:.55;filter:drop-shadow(0 0 3px #d4a84e55)}to{opacity:1;filter:drop-shadow(0 0 9px #f0cb7488)}}
+@media(max-width:1100px) and (min-width:901px){.main-nav{gap:.7rem;font-size:.81rem}.brand{min-width:80px}.brand__wordmark{display:none}.brand__orbit{width:66px;height:66px}.hero__content{width:51%}.hero h1{font-size:clamp(3.5rem,5.5vw,5.2rem)}.hero__portrait-layer{right:10%;width:36vw}.hero__table-layer{width:min(64vw,850px);right:-4%}}
+@media(max-width:900px){
+ .site-header{min-height:70px;padding:.45rem 1rem;gap:.75rem}
+ .brand{min-width:0;gap:.65rem}.brand__orbit{width:48px;height:48px}.brand__wordmark{display:block;font-size:.95rem;letter-spacing:.14em}.brand__wordmark span{font-size:.53rem;letter-spacing:.28em}
+ .menu-toggle{display:flex;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1px solid #bb8b44;border-radius:50%;background:#0c0a08;color:var(--gold-light)}
+ .menu-toggle span{width:17px;height:1px;background:currentColor;transition:transform .25s}
+ .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(6px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+ .main-nav{position:absolute;top:calc(100% + 1px);left:0;right:0;display:grid;gap:0;padding:.4rem 1rem 1rem;background:#0b0a09f7;border-bottom:1px solid #bd914e;backdrop-filter:blur(14px);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+ .main-nav.is-open{opacity:1;transform:translateY(0);pointer-events:auto}.main-nav>a:not(.button){padding:.75rem .4rem;border-bottom:1px solid #c89a501e;font: .94rem var(--serif)}.main-nav .button{margin-top:.8rem}
+ .hero{min-height:calc(100svh - 70px);align-items:flex-start;padding:clamp(3.3rem,8vh,5rem) 1.6rem 17rem}
+ .hero__veil{background:linear-gradient(180deg,#090807ed 0%,#090807d4 40%,#0908075f 70%,#090807bd 100%),linear-gradient(90deg,#09080773,transparent)}
+ .hero__content{width:min(72%,600px);max-width:600px;margin:0;z-index:5}
+ .hero h1{font-size:clamp(3.3rem,8.5vw,5.5rem);white-space:normal;margin-bottom:.4rem}
+ .hero h1:after{width:75%;margin:.3rem 0 .65rem}
+ .hero__lead{font-size:clamp(1.15rem,3vw,1.55rem);max-width:27rem}
+ .hero__copy{font-size:.96rem;max-width:25rem}
+ .hero__portrait-layer{right:0;bottom:6%;width:min(48vw,390px);height:min(51vh,470px)}
+ .hero__table-layer{right:-5%;bottom:-1%;width:min(68vw,600px);max-height:none}
+ .hero__scroll-note{display:none}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 70px);padding:2.8rem 1.2rem 16.5rem}
+ .hero__backdrop{background-position:62% center}
+ .hero__content{width:100%;max-width:510px}
+ .hero h1{font-size:clamp(3.25rem,12.5vw,4.7rem);line-height:1.02}
+ .hero__lead{font-size:1.2rem;max-width:22rem}
+ .hero__copy{font-size:.88rem;max-width:20rem}
+ .hero__actions .button{min-width:0;min-height:54px;padding:.85rem 1.15rem;font-size:.82rem}
+ .hero__portrait-layer{right:0;bottom:5%;width:min(67vw,355px);height:min(47vh,410px)}
+ .hero__table-layer{right:-9%;bottom:0;width:min(106vw,570px)}
+ main>.section:before{height:25px}
+}
+@media(max-width:390px){.hero{padding-inline:1rem;padding-bottom:15rem}.hero h1{font-size:3.05rem}.hero__portrait-layer{right:-2%;width:67vw;height:43vh}.hero__table-layer{right:-14%;width:112vw}}
+@media(prefers-reduced-motion:reduce){main>.section:before{animation:none}}
