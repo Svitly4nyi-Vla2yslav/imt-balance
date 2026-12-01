@@ -96,3 +96,5 @@ main>.section:before{content:"";position:absolute;z-index:3;top:-2px;left:0;widt
 @media(max-width:390px){.service-card{grid-template-columns:78px minmax(0,1fr);gap:.6rem}.service-card__image{height:94px}.service-card__body h3{font-size:1.08rem}}
 
 @media(max-width:760px){.hero__portrait-layer{bottom:-2%;height:min(43vh,380px)}.hero__table-layer{bottom:-4%}}
+
+@media(max-width:760px){.service-grid{grid-template-columns:1fr}}
