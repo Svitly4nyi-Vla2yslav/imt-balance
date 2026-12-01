@@ -151,3 +151,32 @@ main>.section:before{height:42px;opacity:.85}
 }
 @media(max-width:390px){.hero h1{font-size:clamp(2rem,8.8vw,2.25rem)}}
 @media(prefers-reduced-motion:reduce){.wave-glint,.flow-line .wave-glint{animation:none;stroke-dasharray:none}}
+
+
+/* Photographic hero rebuilt from three independent SVG image layers. */
+.hero-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-scene__layer{position:absolute;display:block;overflow:visible}
+.hero-scene__room{inset:0;width:100%;height:100%;z-index:0;filter:brightness(.82);transform:scale(1.035);animation:roomSceneReveal 1.45s ease-out both,roomEase 22s 1.45s ease-in-out infinite alternate}
+.hero-scene .hero__veil{inset:0;z-index:1;background:linear-gradient(90deg,#090807ec 0%,#090807d1 28%,#09080774 47%,#09080718 72%,#0908070a 100%),linear-gradient(0deg,#090807a2 0%,transparent 42%,#09080744 100%)}
+.hero-scene__owner{z-index:2;right:14%;bottom:-3%;height:min(92vh,890px);width:auto;filter:drop-shadow(0 18px 34px #0009);transform-origin:50% 100%;animation:ownerLayerAssemble 1.45s .42s cubic-bezier(.18,.75,.22,1) both}
+.hero-scene__table{z-index:3;right:-6%;bottom:-9%;width:min(92vw,1700px);height:auto;filter:drop-shadow(0 18px 24px #0008);transform-origin:70% 100%;animation:tableLayerAssemble 1.55s .86s cubic-bezier(.18,.75,.22,1) both}
+@keyframes roomSceneReveal{from{opacity:.15;filter:brightness(.62) blur(10px);transform:scale(1.07)}to{opacity:1;filter:brightness(.82) blur(0);transform:scale(1.035)}}
+@keyframes ownerLayerAssemble{from{opacity:0;filter:blur(16px) drop-shadow(0 18px 34px #0000);transform:translate3d(42px,34px,0) scale(.985)}to{opacity:1;filter:blur(0) drop-shadow(0 18px 34px #0009);transform:translate3d(0,0,0) scale(1)}}
+@keyframes tableLayerAssemble{from{opacity:0;filter:blur(18px) drop-shadow(0 18px 24px #0000);transform:translate3d(-12px,70px,0) scale(.985)}to{opacity:1;filter:blur(0) drop-shadow(0 18px 24px #0008);transform:translate3d(0,0,0) scale(1)}}
+@media(max-width:1100px) and (min-width:901px){
+ .hero-scene__owner{right:11%;height:min(88vh,780px)}
+ .hero-scene__table{width:min(94vw,1300px);right:-8%;bottom:-7%}
+}
+@media(max-width:900px){
+ .hero-scene__room{object-position:58% center}
+ .hero-scene__owner{right:-2%;bottom:-2%;height:min(58vh,500px)}
+ .hero-scene__table{width:min(110vw,740px);right:-20%;bottom:-3%}
+}
+@media(max-width:760px){
+ .hero-scene .hero__veil{background:linear-gradient(180deg,#090807e8 0%,#090807bd 35%,#09080756 62%,#090807be 100%),linear-gradient(90deg,#0908076e,transparent)}
+ .hero-scene__owner{right:-4%;height:min(56vh,470px)}
+ .hero-scene__table{width:min(112vw,650px);right:-22%;bottom:-2%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-scene__room,.hero-scene__owner,.hero-scene__table{animation:none;filter:none;opacity:1;transform:none}
+}
