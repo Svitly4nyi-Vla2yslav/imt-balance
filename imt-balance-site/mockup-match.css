@@ -98,3 +98,56 @@ main>.section:before{content:"";position:absolute;z-index:3;top:-2px;left:0;widt
 @media(max-width:760px){.hero__portrait-layer{bottom:-2%;height:min(43vh,380px)}.hero__table-layer{bottom:-4%}}
 
 @media(max-width:760px){.service-grid{grid-template-columns:1fr}}
+
+
+/* Restore the soft, flowing gold frame from the approved IMT Balance reference. */
+.site-header{position:sticky;overflow:visible;border-bottom:0}
+.header-wave{position:absolute;left:0;bottom:-32px;width:100%;height:66px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 7px #e6bd6a88)}
+.wave-base{stroke-dasharray:none;opacity:.72}
+.wave-glint{stroke-dasharray:105 1335;stroke-dashoffset:0;stroke-linecap:round;opacity:.88;animation:goldWaveTravel 18s linear infinite}
+@keyframes goldWaveTravel{to{stroke-dashoffset:-1440}}
+.flow-line path{stroke-dasharray:none;animation:none}
+.flow-line .wave-base{opacity:.66}
+.flow-line .wave-glint{stroke-dasharray:115 1325;stroke-dashoffset:0;opacity:.95;animation:goldWaveTravel 20s linear infinite}
+.flow-line--hero{height:74px;bottom:-2px;filter:drop-shadow(0 0 9px #e2b65f99)}
+.flow-line--footer{position:relative;display:block;margin-top:-3rem;height:68px;z-index:4;filter:drop-shadow(0 0 8px #dcae5a80)}
+.hero{overflow:hidden}
+.hero__content{width:min(54%,820px)}
+.hero h1{font-size:clamp(3.35rem,4.8vw,5.2rem);line-height:1;letter-spacing:.01em;white-space:nowrap;margin:.2rem 0 .15rem}
+.hero h1:after{display:none}
+.hero__ornament{display:flex;align-items:center;gap:.55rem;width:min(78%,450px);height:24px;margin:.25rem 0 .75rem;color:#e3bd70}
+.hero__ornament span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#a77b38 22%,#f4d893)}
+.hero__ornament span:last-child{background:linear-gradient(90deg,#f4d893,#a77b38 78%,transparent)}
+.hero__ornament svg{width:30px;height:24px;flex:none;filter:drop-shadow(0 0 5px #e2bd7266)}
+.hero__actions .button{border:1px solid #e6c374;background:linear-gradient(105deg,#0d0b08ed,#20180fce 55%,#0d0b08ed);color:#f3d48f;box-shadow:0 0 26px #d8aa5c28,inset 0 0 16px #f4d9940c}
+.hero__actions .button:hover,.hero__actions .button:focus-visible{background:linear-gradient(105deg,#a87831,#f3d58c 52%,#a87831);color:#120d06}
+.hero__actions .icon-calendar{width:1.28rem;height:1.28rem;flex:none}
+.hero__table-layer{width:min(74vw,1280px);right:-5%;bottom:-3%}
+.hero__portrait-layer{right:11%;bottom:4%;width:min(35vw,535px)}
+main>.section:before{height:42px;opacity:.85}
+@media(max-width:1100px) and (min-width:901px){
+ .hero__content{width:min(56%,680px)}
+ .hero h1{font-size:clamp(3.1rem,5vw,4.4rem)}
+ .hero__table-layer{width:min(76vw,1050px);right:-7%;bottom:-2%}
+}
+@media(max-width:900px){
+ .site-header{overflow:visible}
+ .header-wave{bottom:-25px;height:52px}
+ .hero{overflow:hidden}
+ .hero__content{width:min(78%,600px)}
+ .hero h1{font-size:clamp(2.35rem,6.8vw,3.8rem);white-space:nowrap}
+ .hero__ornament{width:72%;height:20px;margin:.2rem 0 .55rem}
+ .hero__ornament svg{width:26px;height:20px}
+ .hero__table-layer{width:min(84vw,680px);right:-9%;bottom:-3%}
+ .flow-line--hero{height:54px}
+ main>.section:before{height:28px}
+}
+@media(max-width:760px){
+ .hero__content{width:100%;max-width:510px}
+ .hero h1{font-size:clamp(2.15rem,8.9vw,3.25rem);white-space:nowrap}
+ .hero__ornament{width:76%}
+ .hero__actions .button{min-width:0}
+ .hero__table-layer{width:min(106vw,570px);right:-9%;bottom:-4%}
+}
+@media(max-width:390px){.hero h1{font-size:clamp(2rem,8.8vw,2.25rem)}}
+@media(prefers-reduced-motion:reduce){.wave-glint,.flow-line .wave-glint{animation:none;stroke-dasharray:none}}
