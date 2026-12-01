@@ -195,3 +195,37 @@ main>.section:before{height:42px;opacity:.85}
 
 /* Desktop hero: preserve clear copy and keep the table below the text block. */
 @media(min-width:1101px){.hero-scene{z-index:1}.hero__content{position:relative;z-index:10!important}.hero-scene__table{bottom:-23%;right:-13%}}
+
+/* Curved section edge: the panel itself follows the same soft wave as its gold divider. */
+.hero,
+main>.section{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V960 C1280 940 1160 980 960 960 S640 940 480 960 S160 980 0 950Z' fill='white'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V960 C1280 940 1160 980 960 960 S640 940 480 960 S160 980 0 950Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+main>.section{padding-bottom:clamp(5rem,8vw,7.5rem)}
+main>.section:before{
+  top:auto;bottom:0;height:54px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 48 C220 34 360 56 560 47 S900 31 1080 46 S1280 55 1440 39' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 4px #d4a84eaa) drop-shadow(0 0 11px #d4a84e66);
+  opacity:.88;animation:sectionWaveGlow 8s ease-in-out infinite alternate;
+}
+main>.section:after{
+  content:"";position:absolute;z-index:4;left:0;right:0;bottom:0;height:54px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,#bd8538 24%,#fff0bd 42%,#c6913f 56%,transparent 78%);
+  background-size:240% 100%;background-position:0 50%;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 48 C220 34 360 56 560 47 S900 31 1080 46 S1280 55 1440 39' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 48 C220 34 360 56 560 47 S900 31 1080 46 S1280 55 1440 39' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:blur(1px) drop-shadow(0 0 8px #f4d184aa);animation:sectionGoldFlow 9s linear infinite;
+}
+@keyframes sectionGoldFlow{to{background-position:240% 50%}}
+.flow-line path.wave-base{stroke-dasharray:none;stroke-width:2.4;filter:drop-shadow(0 0 4px #e3bd68aa)}
+.flow-line path.wave-glint{stroke:#fff4d2;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:105 1335;stroke-dashoffset:0;filter:blur(.6px) drop-shadow(0 0 8px #fff0bd);animation:waveFlow 8s linear infinite}
+@media(min-width:1101px){.hero-scene__table{bottom:-27%}}
+@media(max-width:1100px) and (min-width:901px){.hero-scene__table{bottom:-16%}}
+@media(max-width:900px){.hero-scene__table{bottom:-5%}}
+@media(max-width:760px){.hero-scene__table{bottom:-5%}}
+@media(prefers-reduced-motion:reduce){main>.section:before,main>.section:after,.flow-line path.wave-glint{animation:none!important}}
