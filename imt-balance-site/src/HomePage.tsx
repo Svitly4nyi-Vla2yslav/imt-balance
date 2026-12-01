@@ -1,4 +1,4 @@
-import * as S from "./HomePage.styled";
+import * as S from "./ReferenceLayout.styled";
 import { useSiteBehaviour } from './useSiteBehaviour';
 export function HomePage() {
   useSiteBehaviour();

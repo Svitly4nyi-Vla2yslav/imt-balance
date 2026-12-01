@@ -1,6 +1,9 @@
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
+@keyframes referenceWaveTravel {
+  to { stroke-dashoffset: -1440; }
+}
 :root{color-scheme:light;--ink:#0b0a09;--ink-2:#15120e;--gold:#c89a50;--gold-light:#f5dc9e;--gold-deep:#765221;--cream:#f3eee5;--cream-2:#e8dfd1;--white:#fffdf9;--text:#211b14;--muted:#c9c0b4;--blue:#101a27;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--radius:1.35rem;--shadow:0 24px 80px #0005;--max:1240px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:6rem}
