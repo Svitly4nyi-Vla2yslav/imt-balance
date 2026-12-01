@@ -4,6 +4,42 @@ export const GlobalStyle = createGlobalStyle`
 @keyframes referenceWaveTravel {
   to { stroke-dashoffset: -1440; }
 }
+@keyframes referenceCopyReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-34px, 12px, 0);
+    filter: blur(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+@keyframes referenceOwnerReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(52px, 70px, 0) scale(0.975);
+    filter: blur(14px) drop-shadow(0 24px 38px #0000);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) drop-shadow(0 24px 38px #000a);
+  }
+}
+@keyframes referenceTableReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 150px, 0) scale(0.99);
+    filter: blur(16px) drop-shadow(0 22px 30px #0000);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) drop-shadow(0 22px 30px #0009);
+  }
+}
 :root{color-scheme:light;--ink:#0b0a09;--ink-2:#15120e;--gold:#c89a50;--gold-light:#f5dc9e;--gold-deep:#765221;--cream:#f3eee5;--cream-2:#e8dfd1;--white:#fffdf9;--text:#211b14;--muted:#c9c0b4;--blue:#101a27;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--radius:1.35rem;--shadow:0 24px 80px #0005;--max:1240px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:6rem}

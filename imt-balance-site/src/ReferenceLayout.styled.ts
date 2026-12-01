@@ -125,6 +125,7 @@ export const Hero = styled(Base.Hero)`
   padding: clamp(7rem, 16vh, 10.5rem) clamp(2rem, 5vw, 6rem) clamp(8rem, 16vh, 12rem);
   background: #080a0c;
   isolation: isolate;
+  align-items: flex-start;
 
   @media (min-width: 1500px) {
     min-height: min(980px, calc(100svh - 76px));
@@ -172,50 +173,53 @@ export const HeroVeil = styled(Base.HeroVeil)`
 
 export const HeroSceneLayerHeroSceneOwner = styled(Base.HeroSceneLayerHeroSceneOwner)`
   right: 7%;
-  bottom: 17%;
+  bottom: 25%;
   height: min(78vh, 790px);
   filter: drop-shadow(0 24px 38px #000a);
+  animation: referenceOwnerReveal 1.35s 0.3s cubic-bezier(0.16, 0.78, 0.22, 1) both;
 
   @media (max-width: 1200px) {
     right: 1%;
+    bottom: 23%;
     height: min(72vh, 700px);
   }
 
   @media (max-width: 900px) {
     right: -15%;
-    bottom: 15%;
+    bottom: 22%;
     height: min(55vh, 500px);
   }
 
   @media (max-width: 420px) {
     right: -22%;
-    bottom: 17%;
+    bottom: 23%;
     height: 430px;
   }
 `;
 
 export const HeroSceneLayerHeroSceneTable = styled(Base.HeroSceneLayerHeroSceneTable)`
-  right: -7%;
-  bottom: -6%;
-  width: min(88vw, 1650px);
+  right: -8%;
+  bottom: -32%;
+  width: min(98vw, 1810px);
   filter: drop-shadow(0 22px 30px #0009);
+  animation: referenceTableReveal 1.55s 0.72s cubic-bezier(0.16, 0.78, 0.22, 1) both;
 
   @media (max-width: 1200px) {
-    right: -16%;
-    bottom: -5%;
-    width: 102vw;
+    right: -20%;
+    bottom: -27%;
+    width: 112vw;
   }
 
   @media (max-width: 900px) {
     right: -48%;
-    bottom: -2%;
+    bottom: -10%;
     width: 155vw;
     max-width: none;
   }
 
   @media (max-width: 420px) {
     right: -58%;
-    bottom: -1%;
+    bottom: -11%;
     width: 175vw;
   }
 `;
@@ -223,7 +227,8 @@ export const HeroSceneLayerHeroSceneTable = styled(Base.HeroSceneLayerHeroSceneT
 export const HeroContent = styled(Base.HeroContent)`
   z-index: 6;
   width: min(47%, 760px);
-  margin: 0;
+  margin: clamp(5.5rem, 11vh, 8.5rem) 0 0;
+  animation: referenceCopyReveal 1.05s 0.08s cubic-bezier(0.16, 0.78, 0.22, 1) both;
 
   @media (max-width: 1100px) {
     width: min(52%, 650px);
@@ -231,6 +236,7 @@ export const HeroContent = styled(Base.HeroContent)`
 
   @media (max-width: 900px) {
     width: min(100%, 560px);
+    margin-top: 0;
     text-shadow: 0 2px 18px #000;
   }
 `;
