@@ -51,13 +51,17 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__backdrop" aria-hidden="true"></div>
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="hero__portrait-layer" aria-hidden="true">
-        <img class="hero__portrait" src="./public/media/images/therapist.webp" alt="" width="980" height="1470" fetchpriority="high">
-      </div>
-      <div class="hero__table-layer" aria-hidden="true">
-        <img class="hero__table" src="./public/media/images/massage-table.webp" alt="" width="1500" height="1000" fetchpriority="high">
+      <div class="hero-scene" aria-hidden="true">
+        <svg class="hero-scene__layer hero-scene__room" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+          <image href="./public/media/images/room-background.webp" width="1672" height="941"/>
+        </svg>
+        <div class="hero__veil"></div>
+        <svg class="hero-scene__layer hero-scene__owner" viewBox="0 0 1086 1448" preserveAspectRatio="xMidYMid meet">
+          <image href="./public/media/images/hero-owner-layer.webp" width="1086" height="1448"/>
+        </svg>
+        <svg class="hero-scene__layer hero-scene__table" viewBox="0 0 1754 897" preserveAspectRatio="xMidYMid meet">
+          <image href="./public/media/images/hero-table-layer.webp" width="1754" height="897"/>
+        </svg>
       </div>
       <div class="hero__content">
         <p class="eyebrow">IMT BALANCE · HILDESHEIM</p>
