@@ -6,7 +6,7 @@
   $('#year').textContent = new Date().getFullYear();
   const menuButton = $('.menu-toggle');
   const nav = $('#main-nav');
-  menuButton.addEventListener('click', () => {
+  const mobileBooking = $('.mobile-booking');\n  if (mobileBooking && 'IntersectionObserver' in window) {\n    const heroBookingObserver = new IntersectionObserver(([entry]) => {\n      document.body.classList.toggle('scrolled-past-hero', !entry.isIntersecting);\n    }, {threshold: 0.12});\n    heroBookingObserver.observe($('.hero'));\n  }\n  menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
