@@ -10,9 +10,44 @@ const luminousEdge = css`
     drop-shadow(0 0 18px #c27b1f99);
 `;
 
+const revealMotion = css`
+  --reveal-x: 0px;
+  --reveal-y: 34px;
+  --reveal-delay: 0ms;
+
+  html[data-ui~='js'] & {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(0.985);
+    filter: blur(7px);
+    transition:
+      opacity 720ms cubic-bezier(0.16, 0.78, 0.22, 1),
+      transform 820ms cubic-bezier(0.16, 0.78, 0.22, 1),
+      filter 680ms ease-out;
+    transition-delay: var(--reveal-delay);
+  }
+
+  html[data-ui~='js'] &[data-ui~='is-visible'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+`;
+
 export const PageRoot = styled(Base.PageRoot)`
   overflow: clip;
   background: #080a0c;
+
+  img {
+    image-rendering: auto;
+    backface-visibility: hidden;
+  }
 
   > main {
     display: grid;
@@ -61,6 +96,24 @@ export const BrandOrbit = styled(Base.BrandOrbit)`
     0 0 0 7px #b97820,
     0 0 18px #ffc45d99,
     0 12px 35px #000b;
+  animation: logoHalo 4.8s ease-in-out infinite;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    border: 1px solid #e8ad47a8;
+    border-radius: 50%;
+    opacity: 0.45;
+    box-shadow: 0 0 22px #ffc45d72;
+    animation: logoRing 3.8s ease-in-out infinite;
+  }
+
+  img {
+    filter: drop-shadow(0 0 5px #ffd47180);
+    animation: logoImageGlow 4.8s ease-in-out infinite;
+  }
 
   @media (max-width: 900px) {
     width: 52px;
@@ -119,6 +172,10 @@ export const WaveGlint = styled(Base.WaveGlint)`
   animation: referenceWaveTravel 7s linear infinite;
 `;
 
+export const WaveBase = styled(Base.WaveBase)`
+  animation: lineGlowBreath 3.6s ease-in-out infinite;
+`;
+
 export const Hero = styled(Base.Hero)`
   grid-column: 1 / -1;
   min-height: min(900px, calc(100svh - 76px));
@@ -162,6 +219,7 @@ export const HeroCompositeImage = styled.img`
   filter: brightness(0.88) saturate(0.96) contrast(1.03);
   transform: scale(var(--scene-scale));
   transform-origin: center;
+  image-rendering: auto;
   animation: referenceSceneReveal 1.45s cubic-bezier(0.16, 0.78, 0.22, 1) both;
 
   @media (max-width: 900px) {
@@ -211,6 +269,10 @@ export const GoldShimmer = styled(Base.GoldShimmer)`
   line-height: 0.96;
   letter-spacing: -0.035em;
   text-transform: uppercase;
+  background-size: 260% auto;
+  animation:
+    titleGradientFlow 7s ease-in-out infinite,
+    titleGlowPulse 4.2s ease-in-out infinite;
 
   @media (max-width: 900px) {
     max-width: 10ch;
@@ -221,6 +283,13 @@ export const GoldShimmer = styled(Base.GoldShimmer)`
   @media (max-width: 420px) {
     font-size: clamp(2.85rem, 13.5vw, 3.8rem);
   }
+`;
+
+export const GoldShimmerH2 = styled(Base.GoldShimmerH2)`
+  background-size: 250% auto;
+  animation:
+    titleGradientFlow 8s ease-in-out infinite,
+    titleGlowPulse 4.8s ease-in-out infinite;
 `;
 
 export const HeroOrnament = styled(Base.HeroOrnament)`
@@ -279,6 +348,67 @@ export const FlowLineFlowLineHero = styled(Base.FlowLineFlowLineHero)`
   }
 `;
 
+export const FlowLineFlowLineFooter = styled(Base.FlowLineFlowLineFooter)`
+  ${luminousEdge}
+  animation: lineContainerGlow 4s ease-in-out infinite;
+`;
+
+export const SectionHeadingReveal = styled(Base.SectionHeadingReveal)`
+  ${revealMotion}
+`;
+
+export const SectionHeadingSectionHeadingDarkReveal = styled(Base.SectionHeadingSectionHeadingDarkReveal)`
+  ${revealMotion}
+`;
+
+export const AboutPhoto = styled(Base.AboutPhoto)`
+  ${revealMotion}
+  --reveal-x: -36px;
+  --reveal-y: 12px;
+`;
+
+export const AboutContent = styled(Base.AboutContent)`
+  ${revealMotion}
+  --reveal-x: 36px;
+  --reveal-y: 12px;
+  --reveal-delay: 90ms;
+`;
+
+export const PricePanel = styled(Base.PricePanel)`
+  ${revealMotion}
+  --reveal-x: -30px;
+  --reveal-y: 18px;
+`;
+
+export const BookingForm = styled(Base.BookingForm)`
+  ${revealMotion}
+  --reveal-x: 30px;
+  --reveal-y: 18px;
+  --reveal-delay: 90ms;
+`;
+
+export const ContactCopy = styled(Base.ContactCopy)`
+  ${revealMotion}
+  --reveal-x: -30px;
+  --reveal-y: 16px;
+`;
+
+export const MapCard = styled(Base.MapCard)`
+  ${revealMotion}
+  --reveal-x: 30px;
+  --reveal-y: 16px;
+  --reveal-delay: 90ms;
+`;
+
+export const FaqItem = styled(Base.FaqItem)`
+  ${revealMotion}
+
+  &:nth-child(2) { --reveal-delay: 55ms; }
+  &:nth-child(3) { --reveal-delay: 110ms; }
+  &:nth-child(4) { --reveal-delay: 165ms; }
+  &:nth-child(5) { --reveal-delay: 220ms; }
+`;
+
 const creamPanel = css`
   color: #24180e;
   background:
@@ -299,6 +429,7 @@ const compactSection = css`
   &::before,
   &::after {
     ${luminousEdge}
+    animation: sectionEdgeGlow 4.5s ease-in-out infinite;
   }
 `;
 
@@ -322,9 +453,14 @@ export const ServiceGrid = styled(Base.ServiceGrid)`
 `;
 
 export const ServiceCard = styled(Base.ServiceCard)`
+  ${revealMotion}
   border-color: #cb9447;
   background: linear-gradient(135deg, #fffaf0f5, #ead5b6eb);
   box-shadow: inset 0 0 25px #fff9, 0 10px 24px #5d35141a;
+
+  &:nth-child(2) { --reveal-delay: 70ms; }
+  &:nth-child(3) { --reveal-delay: 140ms; }
+  &:nth-child(4) { --reveal-delay: 210ms; }
 
   @media (min-width: 1101px) {
     display: grid;

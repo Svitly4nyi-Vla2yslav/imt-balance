@@ -4,6 +4,38 @@ export const GlobalStyle = createGlobalStyle`
 @keyframes referenceWaveTravel {
   to { stroke-dashoffset: -1440; }
 }
+@keyframes lineGlowBreath {
+  0%, 100% { opacity: 0.48; filter: drop-shadow(0 0 3px #dca24788); }
+  50% { opacity: 0.95; filter: drop-shadow(0 0 8px #fff1bb) drop-shadow(0 0 16px #d8952c); }
+}
+@keyframes lineContainerGlow {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes sectionEdgeGlow {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+@keyframes logoHalo {
+  0%, 100% { box-shadow: 0 0 0 5px #090a0b, 0 0 0 7px #b97820, 0 0 16px #ffc45d70, 0 12px 35px #000b; }
+  50% { box-shadow: 0 0 0 5px #090a0b, 0 0 0 7px #efbd5b, 0 0 34px #ffd477ba, 0 12px 42px #000c; }
+}
+@keyframes logoRing {
+  0%, 100% { opacity: 0.25; transform: scale(0.98); }
+  50% { opacity: 0.78; transform: scale(1.035); }
+}
+@keyframes logoImageGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px #ffd47155); }
+  50% { filter: drop-shadow(0 0 10px #ffe3a2aa); }
+}
+@keyframes titleGradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes titleGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 2px #c88d3030); }
+  50% { filter: drop-shadow(0 0 8px #f4c76772); }
+}
 @keyframes referenceCopyReveal {
   from {
     opacity: 0;

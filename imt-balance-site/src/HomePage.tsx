@@ -35,7 +35,7 @@ export function HomePage() {
     <main id="main">
       <S.Hero aria-labelledby="hero-title">
         <S.HeroScene aria-hidden="true">
-          <S.HeroCompositeImage src={asset('media/images/hero-composite-v2.webp')} alt="" fetchPriority="high" decoding="async" />
+          <S.HeroCompositeImage src={asset('media/images/hero-composite-v3.webp')} alt="" width={1672} height={941} fetchPriority="high" decoding="async" />
           <S.HeroVeil />
         </S.HeroScene>
         <S.HeroContent>
