@@ -1,0 +1,8 @@
+{
+  "installCommand": "npm --prefix imt-balance-site install",
+  "buildCommand": "npm --prefix imt-balance-site run build",
+  "outputDirectory": "imt-balance-site/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
