@@ -53,7 +53,7 @@
   };
   const goToSlide = index => {
     const bounded = (index + slides.length) % slides.length;
-    track.scrollTo({left: slides[bounded].offsetLeft - track.offsetLeft, behavior: reducedMotion ? 'instant' : 'smooth'});
+    track.scrollTo({left: slides[bounded].offsetLeft - track.offsetLeft, behavior: reducedMotion ? 'auto' : 'smooth'});
     updateDots();
   };
   const stopAuto = (duration = 9000) => { pauseUntil = Date.now() + duration; };
