@@ -229,3 +229,16 @@ main>.section:after{
 @media(max-width:900px){.hero-scene__table{bottom:-5%}}
 @media(max-width:760px){.hero-scene__table{bottom:-5%}}
 @media(prefers-reduced-motion:reduce){main>.section:before,main>.section:after,.flow-line path.wave-glint{animation:none!important}}
+
+/* Final hero spacing: keep the linen clear of the copy and let the table sit lower. */
+@media(min-width:1101px){
+ .hero-scene__table{width:min(88vw,1680px);right:clamp(-520px,-38vw,-300px);bottom:-34%}
+}
+@media(max-width:1100px) and (min-width:901px){
+ .hero-scene__table{width:min(82vw,1020px);right:-32%;bottom:-19%}
+}
+@media(max-width:900px){
+ .hero-scene__table{width:min(105vw,610px);right:-24%;bottom:-9%}
+}
+@media(max-width:760px){.hero-scene__table{width:min(105vw,610px);right:-24%;bottom:-9%}}
+@media(max-width:390px){.hero-scene__table{width:105vw;right:-27%;bottom:-9%}}
