@@ -188,3 +188,7 @@ main>.section:before{height:42px;opacity:.85}
 @media(min-width:1600px){.hero-scene__table{right:-7%}}
 @media(max-width:900px){.hero-scene__owner{right:-2%}.hero-scene__table{right:-20%}}
 @media(max-width:760px){.hero-scene__owner{right:-4%}.hero-scene__table{right:-22%}}
+
+/* Keep the copy above the foreground photo layers and the generated portrait cropped at the table edge. */
+.hero__content{position:relative;z-index:5}
+@media(max-width:900px){.hero__content{z-index:5}}
