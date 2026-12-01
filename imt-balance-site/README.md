@@ -1,6 +1,6 @@
 # IMT Balance — React TypeScript
 
-Сайт перенесено на Vite, React і TypeScript. Усі стилі знаходяться у `src/styles.ts` та створюються через `styled-components`; окремих CSS/Stylus-файлів і ручних `className` немає.
+Сайт перенесено на Vite, React і TypeScript. Кожен елемент інтерфейсу оформлений іменованим styled-компонентом у `HomePage.styled.ts` або `LegalPage.styled.ts` у форматі `export const Name = styled.tag`. У `styles.ts` залишені тільки глобальні змінні, reset і keyframes. Окремих CSS/Stylus-файлів і ручних `className` немає.
 
 ## Локальний запуск
 

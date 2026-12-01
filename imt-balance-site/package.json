@@ -19,7 +19,6 @@
   "devDependencies": {
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "postcss-selector-parser": "^7.2.1",
     "typescript": "latest"
   }
 }
