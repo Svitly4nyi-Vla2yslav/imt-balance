@@ -180,3 +180,11 @@ main>.section:before{height:42px;opacity:.85}
 @media(prefers-reduced-motion:reduce){
  .hero-scene__room,.hero-scene__owner,.hero-scene__table{animation:none;filter:none;opacity:1;transform:none}
 }
+
+
+/* Final foreground alignment: keep the linen clear of the lead copy. */
+.hero-scene__owner{right:10%}
+.hero-scene__table{right:-13%}
+@media(min-width:1600px){.hero-scene__table{right:-7%}}
+@media(max-width:900px){.hero-scene__owner{right:-2%}.hero-scene__table{right:-20%}}
+@media(max-width:760px){.hero-scene__owner{right:-4%}.hero-scene__table{right:-22%}}
