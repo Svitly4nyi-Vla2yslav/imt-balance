@@ -9,3 +9,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none;filter:none}.gallery-track{scroll-snap-type:x proximity}}
 
 .legal-page{min-height:100vh;background:var(--cream);color:var(--text)}.legal-page .site-header{position:relative}.legal-content{max-width:880px;margin:0 auto;padding:clamp(3rem,8vw,6rem) 1.25rem}.legal-content h1{font:clamp(2.8rem,8vw,5rem)/1.1 var(--serif);font-weight:400}.legal-content h2{margin-top:2rem;color:#765221;font:1.55rem var(--serif)}.legal-content p{margin:1rem 0;color:#51483b}.legal-notice{margin:2rem 0;padding:1rem 1.2rem;border-left:3px solid #bc904c;background:#fff9ed;color:#51483b;border-radius:.2rem .8rem .8rem .2rem}.legal-content .text-link{color:#765221}
+
+@media(max-width:760px){html,body{overflow-x:hidden}}
