@@ -1,5 +1,7 @@
 import * as S from './LegalPage.styled';
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 type LegalPageProps = { kind: 'impressum' | 'datenschutz' };
 
 export function LegalPage({ kind }: LegalPageProps) {
@@ -7,14 +9,14 @@ export function LegalPage({ kind }: LegalPageProps) {
   return (
     <S.Page>
       <S.Header>
-        <S.Brand href="/"><S.Logo><img src="/media/images/brand-seal.svg" alt="IMT Balance" width={72} height={72} /></S.Logo><S.Wordmark>IMT <span>BALANCE</span></S.Wordmark></S.Brand>
-        <S.BackLink href="/">Zur Startseite</S.BackLink>
+        <S.Brand href={import.meta.env.BASE_URL}><S.Logo><img src={asset('media/images/brand-seal.svg')} alt="IMT Balance" width={72} height={72} /></S.Logo><S.Wordmark>IMT <span>BALANCE</span></S.Wordmark></S.Brand>
+        <S.BackLink href={import.meta.env.BASE_URL}>Zur Startseite</S.BackLink>
       </S.Header>
       <S.Content>
         <S.Eyebrow>Rechtliche Informationen</S.Eyebrow>
         <h1>{privacy ? 'Datenschutz' : 'Impressum'}</h1>
         {privacy ? <PrivacyContent /> : <ImprintContent />}
-        <a href="/">← Zurück zu IMT Balance</a>
+        <a href={import.meta.env.BASE_URL}>← Zurück zu IMT Balance</a>
       </S.Content>
       <S.Footer><p>© {new Date().getFullYear()} IMT Balance · Hildesheim</p></S.Footer>
     </S.Page>

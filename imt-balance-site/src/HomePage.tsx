@@ -1,12 +1,15 @@
 import * as S from "./ReferenceLayout.styled";
 import { useSiteBehaviour } from './useSiteBehaviour';
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export function HomePage() {
   useSiteBehaviour();
   return <S.PageRoot>
     <S.SkipLink href="#main">Direkt zum Inhalt</S.SkipLink>
     <S.SiteHeader id="top">
       <S.Brand href="#top" aria-label="IMT Balance — Startseite">
-        <S.BrandOrbit><img src="/media/images/brand-seal.svg" alt="IMT Balance Logo" width={72} height={72} /></S.BrandOrbit>
+        <S.BrandOrbit><img src={asset('media/images/brand-seal.svg')} alt="IMT Balance Logo" width={72} height={72} /></S.BrandOrbit>
         <S.BrandWordmark>IMT <span>BALANCE</span></S.BrandWordmark>
       </S.Brand>
       <S.MenuToggle type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
@@ -32,7 +35,7 @@ export function HomePage() {
     <main id="main">
       <S.Hero aria-labelledby="hero-title">
         <S.HeroScene aria-hidden="true">
-          <S.HeroCompositeImage src="/media/images/hero-composite-v2.webp" alt="" fetchPriority="high" decoding="async" />
+          <S.HeroCompositeImage src={asset('media/images/hero-composite-v2.webp')} alt="" fetchPriority="high" decoding="async" />
           <S.HeroVeil />
         </S.HeroScene>
         <S.HeroContent>
@@ -72,7 +75,7 @@ export function HomePage() {
           <p>Jede Anwendung beginnt mit einem kurzen Gespräch — damit wir gemeinsam die passende Massage finden.</p>
         </S.SectionHeadingReveal>
         <S.ServiceGrid>
-          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>01</S.ServiceCardNumber><S.ServiceCardImage src="/media/images/service-classic.svg" alt="Ruhe und Erholung in warmem Behandlungsraum" loading="lazy" decoding="async" />
+          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>01</S.ServiceCardNumber><S.ServiceCardImage src={asset('media/images/service-classic.svg')} alt="Ruhe und Erholung in warmem Behandlungsraum" loading="lazy" decoding="async" />
             <S.ServiceCardBody><S.ServiceCardIcon aria-hidden="true">✧</S.ServiceCardIcon>
               <h3>Klassische Massage</h3>
               <S.ServiceCardIntro>Ruhige, fließende Massagegriffe für eine bewusste Pause vom Alltag.</S.ServiceCardIntro>
@@ -92,7 +95,7 @@ export function HomePage() {
               </dl><S.CardLink href="#buchung">Details &amp; Anfrage <span>↗</span></S.CardLink>
             </S.ServiceCardBody>
           </S.ServiceCard>
-          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>02</S.ServiceCardNumber><S.ServiceCardImage src="/media/images/service-sport.svg" alt="Handtücher und Massageöl für die Sportmassage" loading="lazy" decoding="async" />
+          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>02</S.ServiceCardNumber><S.ServiceCardImage src={asset('media/images/service-sport.svg')} alt="Handtücher und Massageöl für die Sportmassage" loading="lazy" decoding="async" />
             <S.ServiceCardBody><S.ServiceCardIcon aria-hidden="true">⌁</S.ServiceCardIcon>
               <h3>Sportmassage</h3>
               <S.ServiceCardIntro>Eine gezieltere, kräftigere Massage — die Intensität stimmen wir vorher ab.
@@ -113,7 +116,7 @@ export function HomePage() {
               </dl><S.CardLink href="#buchung">Details &amp; Anfrage <span>↗</span></S.CardLink>
             </S.ServiceCardBody>
           </S.ServiceCard>
-          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>03</S.ServiceCardNumber><S.ServiceCardImage src="/media/images/service-chiro.svg" alt="Warme Steine und weiches Tuch im Massageraum" loading="lazy" decoding="async" />
+          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>03</S.ServiceCardNumber><S.ServiceCardImage src={asset('media/images/service-chiro.svg')} alt="Warme Steine und weiches Tuch im Massageraum" loading="lazy" decoding="async" />
             <S.ServiceCardBody><S.ServiceCardIcon aria-hidden="true">❋</S.ServiceCardIcon>
               <h3>Chiromassage</h3>
               <S.ServiceCardIntro>Eine manuelle Anwendung mit sanften, individuell abgestimmten Griffen.</S.ServiceCardIntro>
@@ -133,7 +136,7 @@ export function HomePage() {
               </dl><S.CardLink href="#buchung">Details &amp; Anfrage <span>↗</span></S.CardLink>
             </S.ServiceCardBody>
           </S.ServiceCard>
-          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>04</S.ServiceCardNumber><S.ServiceCardImage src="/media/images/service-anticellulite.svg" alt="Massageöl und Kerzenlicht für eine Massage" loading="lazy" decoding="async" />
+          <S.ServiceCard data-reveal="up"><S.ServiceCardNumber>04</S.ServiceCardNumber><S.ServiceCardImage src={asset('media/images/service-anticellulite.svg')} alt="Massageöl und Kerzenlicht für eine Massage" loading="lazy" decoding="async" />
             <S.ServiceCardBody><S.ServiceCardIcon aria-hidden="true">◌</S.ServiceCardIcon>
               <h3>Anti-Cellulite-Massage</h3>
               <S.ServiceCardIntro>Eine intensivere Anwendung für ausgewählte Körperbereiche; Wünsche besprechen
@@ -159,7 +162,7 @@ export function HomePage() {
           abgestimmt.</S.FinePrint>
       </S.SectionServicesSection>
       <S.AboutSection id="ueber-mich" aria-labelledby="about-title">
-        <S.AboutPhoto data-reveal="left"><img src="/media/images/therapist.webp" alt="Die Inhaberin von IMT Balance" width={980} height={1470} loading="lazy" decoding="async" /></S.AboutPhoto>
+        <S.AboutPhoto data-reveal="left"><img src={asset('media/images/therapist.webp')} alt="Die Inhaberin von IMT Balance" width={980} height={1470} loading="lazy" decoding="async" /></S.AboutPhoto>
         <S.AboutContent data-reveal="right">
           <S.Eyebrow>Persönlich. Achtsam. Individuell.</S.Eyebrow>
           <S.GoldShimmerH2 id="about-title">Schön, dass du da bist.</S.GoldShimmerH2>
@@ -184,11 +187,11 @@ export function HomePage() {
         </S.SectionHeadingReveal>
         <S.Gallery aria-label="Einblicke in die Praxis">
           <S.GalleryTrack id="gallery-track" tabIndex={0} aria-label="Bildergalerie. Mit Pfeiltasten oder Wischen wechseln.">
-            <S.GalleryItem type="button" data-full="/media/images/studio-gallery.webp" aria-label="Praxisraum mit Massageliege ansehen"><img src="/media/images/studio-gallery.webp" alt="Ruhiger Praxisraum mit vorbereiteter Massageliege" loading="lazy" decoding="async" /><span>Der
+            <S.GalleryItem type="button" data-full={asset('media/images/studio-gallery.webp')} aria-label="Praxisraum mit Massageliege ansehen"><img src={asset('media/images/studio-gallery.webp')} alt="Ruhiger Praxisraum mit vorbereiteter Massageliege" loading="lazy" decoding="async" /><span>Der
               Praxisraum</span></S.GalleryItem>
-            <S.GalleryItem type="button" data-full="/media/images/room-background.webp" aria-label="Details im Praxisraum ansehen"><img src="/media/images/room-background.webp" alt="Sanft beleuchtete Regale, Handtücher und Pflanzen" loading="lazy" decoding="async" /><span>Mit Liebe
+            <S.GalleryItem type="button" data-full={asset('media/images/room-background.webp')} aria-label="Details im Praxisraum ansehen"><img src={asset('media/images/room-background.webp')} alt="Sanft beleuchtete Regale, Handtücher und Pflanzen" loading="lazy" decoding="async" /><span>Mit Liebe
               vorbereitet</span></S.GalleryItem>
-            <S.GalleryItem type="button" data-full="/media/images/therapist.webp" aria-label="Porträt der Inhaberin ansehen"><img src="/media/images/therapist.webp" alt="Die Inhaberin von IMT Balance im Praxislook" loading="lazy" decoding="async" /><span>Deine
+            <S.GalleryItem type="button" data-full={asset('media/images/therapist.webp')} aria-label="Porträt der Inhaberin ansehen"><img src={asset('media/images/therapist.webp')} alt="Die Inhaberin von IMT Balance im Praxislook" loading="lazy" decoding="async" /><span>Deine
               Ansprechpartnerin</span></S.GalleryItem>
           </S.GalleryTrack>
           <S.GalleryControls><S.RoundControl type="button" data-gallery-prev aria-label="Vorheriges Bild">←</S.RoundControl>
@@ -310,10 +313,10 @@ export function HomePage() {
       </S.ContactSection>
     </main>
     <S.SiteFooter>
-      <S.FooterBrand href="#top"><img src="/media/images/brand-seal.svg" alt="IMT Balance" width={70} height={70} loading="lazy" /><span>Massage · Entspannung · Wohlbefinden</span></S.FooterBrand>
+      <S.FooterBrand href="#top"><img src={asset('media/images/brand-seal.svg')} alt="IMT Balance" width={70} height={70} loading="lazy" /><span>Massage · Entspannung · Wohlbefinden</span></S.FooterBrand>
       <S.FooterLinks><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://www.instagram.com/imt.balanse/" target="_blank" rel="noopener">Instagram ↗</a></S.FooterLinks>
       <S.SoundToggle type="button" id="sound-toggle" aria-pressed="false"><span aria-hidden="true">♫</span><span id="sound-label">Musik einschalten</span></S.SoundToggle>
-      <audio id="ambient-audio" src="/media/audio/ambient-loop.mp3" loop preload="none" />
+      <audio id="ambient-audio" src={asset('media/audio/ambient-loop.mp3')} loop preload="none" />
       <S.Copyright>© <span id="year" /> IMT Balance · Hildesheim</S.Copyright>
     </S.SiteFooter>
     <S.MobileBooking href="#buchung">Termin anfragen <span>↗</span></S.MobileBooking>
