@@ -32,21 +32,8 @@ export function HomePage() {
     <main id="main">
       <S.Hero aria-labelledby="hero-title">
         <S.HeroScene aria-hidden="true">
-          <S.HeroSceneLayerHeroSceneRoom viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
-            <image href="/media/images/room-background.webp" width={1672} height={941} />
-          </S.HeroSceneLayerHeroSceneRoom>
+          <S.HeroCompositeImage src="/media/images/hero-composite-v2.webp" alt="" fetchPriority="high" decoding="async" />
           <S.HeroVeil />
-          <S.HeroSceneLayerHeroSceneOwner viewBox="0 0 1086 1448" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <clipPath id="heroOwnerCutout" clipPathUnits="userSpaceOnUse">
-                <path d="M0 0H1086V980C1045 1000 1005 1012 965 1008C930 1020 902 1087 875 1175H300C235 1172 160 1150 0 1160Z" />
-              </clipPath>
-            </defs>
-            <image href="/media/images/hero-owner-layer.webp" width={1086} height={1448} clipPath="url(#heroOwnerCutout)" />
-          </S.HeroSceneLayerHeroSceneOwner>
-          <S.HeroSceneLayerHeroSceneTable viewBox="0 0 1754 897" preserveAspectRatio="xMidYMid meet">
-            <image href="/media/images/hero-table-layer.webp" width={1754} height={897} />
-          </S.HeroSceneLayerHeroSceneTable>
         </S.HeroScene>
         <S.HeroContent>
           <S.Eyebrow>IMT BALANCE · HILDESHEIM</S.Eyebrow>

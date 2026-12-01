@@ -145,17 +145,33 @@ export const Hero = styled(Base.Hero)`
 
 export const HeroScene = styled(Base.HeroScene)`
   z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  contain: layout paint;
 `;
 
-export const HeroSceneLayerHeroSceneRoom = styled(Base.HeroSceneLayerHeroSceneRoom)`
-  inset: -2%;
-  width: 104%;
-  height: 104%;
-  filter: brightness(0.72) saturate(0.94) contrast(1.04);
+export const HeroCompositeImage = styled.img`
+  --scene-scale: 1.012;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(0.88) saturate(0.96) contrast(1.03);
+  transform: scale(var(--scene-scale));
+  transform-origin: center;
+  animation: referenceSceneReveal 1.45s cubic-bezier(0.16, 0.78, 0.22, 1) both;
 
   @media (max-width: 900px) {
-    width: 132%;
-    left: -24%;
+    --scene-scale: 1.02;
+    object-position: 68% center;
+    filter: brightness(0.78) saturate(0.94) contrast(1.04);
+  }
+
+  @media (max-width: 420px) {
+    object-position: 70% center;
   }
 `;
 
@@ -168,59 +184,6 @@ export const HeroVeil = styled(Base.HeroVeil)`
     background:
       linear-gradient(180deg, #060709ed 0%, #07090bc7 33%, #08090a3b 57%, #07080ac9 100%),
       linear-gradient(90deg, #050607b5 0%, transparent 88%);
-  }
-`;
-
-export const HeroSceneLayerHeroSceneOwner = styled(Base.HeroSceneLayerHeroSceneOwner)`
-  right: 7%;
-  bottom: 25%;
-  height: min(78vh, 790px);
-  filter: drop-shadow(0 24px 38px #000a);
-  animation: referenceOwnerReveal 1.35s 0.3s cubic-bezier(0.16, 0.78, 0.22, 1) both;
-
-  @media (max-width: 1200px) {
-    right: 1%;
-    bottom: 23%;
-    height: min(72vh, 700px);
-  }
-
-  @media (max-width: 900px) {
-    right: -15%;
-    bottom: 22%;
-    height: min(55vh, 500px);
-  }
-
-  @media (max-width: 420px) {
-    right: -22%;
-    bottom: 23%;
-    height: 430px;
-  }
-`;
-
-export const HeroSceneLayerHeroSceneTable = styled(Base.HeroSceneLayerHeroSceneTable)`
-  right: -8%;
-  bottom: -32%;
-  width: min(98vw, 1810px);
-  filter: drop-shadow(0 22px 30px #0009);
-  animation: referenceTableReveal 1.55s 0.72s cubic-bezier(0.16, 0.78, 0.22, 1) both;
-
-  @media (max-width: 1200px) {
-    right: -20%;
-    bottom: -27%;
-    width: 112vw;
-  }
-
-  @media (max-width: 900px) {
-    right: -48%;
-    bottom: -10%;
-    width: 155vw;
-    max-width: none;
-  }
-
-  @media (max-width: 420px) {
-    right: -58%;
-    bottom: -11%;
-    width: 175vw;
   }
 `;
 
