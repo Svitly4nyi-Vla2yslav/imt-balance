@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://imt-balance.netlify.app/sitemap.xml
