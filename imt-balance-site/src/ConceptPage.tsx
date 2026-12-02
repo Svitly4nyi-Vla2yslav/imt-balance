@@ -30,10 +30,20 @@ const ConceptStyle = createGlobalStyle`
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--ink); }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(86px + env(safe-area-inset-top, 0px));
+      background: var(--ink);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    #root, main { width: 100%; max-width: 100%; min-width: 0; }
+    @supports (overflow: clip) { html { overflow-x: clip; } }
     body {
       margin: 0;
-      min-width: 320px;
+      min-width: 0;
+      max-width: 100%;
       overflow-x: hidden;
       background:
         radial-gradient(circle at 75% 4%, rgba(154, 96, 29, .13), transparent 28rem),
@@ -55,18 +65,37 @@ const ConceptStyle = createGlobalStyle`
       position: fixed;
       inset: 0 0 auto;
       z-index: 100;
-      height: 72px;
-      padding: env(safe-area-inset-top) var(--safe-x) 0;
+      height: calc(72px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: linear-gradient(180deg, rgba(6,7,8,.95), rgba(6,7,8,.72), transparent);
       transition: background .3s ease;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 2; }
+    .header[data-scrolled="true"] { background: rgba(8,9,10,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, #946528 12%, #d9aa55 35%, #fff0bc 50%, #d9aa55 65%, #946528 88%, transparent);
+      background-size: 220% 100%;
+      box-shadow: 0 0 5px rgba(255,215,132,.75), 0 0 12px rgba(217,170,85,.42);
+      animation: headerLight 8s linear infinite alternate;
+    }
+    @keyframes headerLight { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 2; min-width: 0; }
     .brand-mark {
-      width: 48px;
-      aspect-ratio: 1;
+      --brand-size: 48px;
+      display: block;
+      width: var(--brand-size);
+      height: var(--brand-size);
+      min-width: var(--brand-size);
+      min-height: var(--brand-size);
+      flex: 0 0 var(--brand-size);
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       padding: 3px;
       position: relative;
@@ -83,10 +112,10 @@ const ConceptStyle = createGlobalStyle`
       animation: orbit 12s linear infinite;
       filter: blur(.3px) drop-shadow(0 0 7px rgba(255, 199, 87, .7));
     }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+    .brand-mark img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 50%; }
     .brand-copy { display: grid; line-height: 1; letter-spacing: .14em; font-family: var(--serif); color: var(--champagne); }
     .brand-copy small { margin-top: 5px; font: 600 8px/1 var(--sans); letter-spacing: .23em; color: var(--ivory-muted); }
-    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .menu-button {
       position: relative;
       z-index: 102;
@@ -137,19 +166,22 @@ const ConceptStyle = createGlobalStyle`
     .menu-meta { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; color: var(--ivory-muted); font-size: 12px; }
 
     .hero {
+      min-height: 100vh;
       min-height: 100svh;
       position: relative;
       display: grid;
+      grid-template-columns: minmax(0,1fr);
       align-items: end;
       isolation: isolate;
+      overflow: hidden;
       overflow: clip;
-      padding: 118px var(--safe-x) 94px;
+      padding: calc(118px + env(safe-area-inset-top, 0px)) var(--safe-x) 94px;
     }
     .hero-photo { --parallax-y: 0px; position: absolute; inset: 0; z-index: -3; }
-    .hero-photo picture, .hero-photo img { width: 100%; height: 100%; }
+    .hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
     .hero-photo img { object-fit: cover; object-position: center center; }
     .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,6,6,.22), rgba(5,6,6,.05) 34%, rgba(5,6,6,.3) 58%, rgba(5,6,6,.96) 100%), linear-gradient(90deg, rgba(5,6,6,.9), rgba(5,6,6,.16) 82%); }
-    .hero-content { max-width: 570px; position: relative; }
+    .hero-content { width: 100%; min-width: 0; max-width: 570px; position: relative; }
     .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--champagne); font: 700 10px/1.3 var(--sans); letter-spacing: .23em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); box-shadow: 0 0 8px var(--gold); }
     h1, h2, h3, p { margin-top: 0; }
@@ -176,14 +208,24 @@ const ConceptStyle = createGlobalStyle`
     .button-primary { border: 1px solid #e8b755; color: #130f0a; background: linear-gradient(110deg, #b47a2c, #f3cf83, #b4772a); background-size: 180% 100%; box-shadow: 0 10px 32px rgba(185, 122, 34, .18), inset 0 1px rgba(255,255,255,.55); }
     .button-primary:hover { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 14px 40px rgba(209, 147, 48, .3); }
     .button-secondary { border: 1px solid rgba(232,183,85,.42); color: var(--ivory); background: rgba(10,9,8,.4); backdrop-filter: blur(10px); }
-    .wave { position: absolute; z-index: 5; left: -3%; bottom: -1px; width: 106%; height: 76px; overflow: visible; filter: drop-shadow(0 0 5px rgba(255,229,169,.78)) drop-shadow(0 0 20px rgba(214,143,39,.72)); pointer-events: none; }
-    .wave-base { opacity: .66; filter: blur(.25px); }
-    .wave-impulse-soft { stroke-width: 16; opacity: .42; filter: blur(9px); }
-    .wave-impulse-mid { stroke-width: 7; opacity: .68; filter: blur(3px); }
-    .wave-impulse-core { stroke-width: 2.8; opacity: 1; filter: drop-shadow(0 0 3px #fff9e8) drop-shadow(0 0 13px #ffd87d) drop-shadow(0 0 28px #d88720); }
+    .wave { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; height: 76px; overflow: hidden; pointer-events: none; }
+    /* Ordinary SVG strokes and CSS dash animation: no SMIL or SVG filters required. */
+    .wave-halo { stroke: #d88720; stroke-width: 12; opacity: .14; filter: blur(5px); }
+    .wave-base { stroke: #d8ad61; stroke-width: 2; opacity: .78; }
+    .wave-impulse-soft, .wave-impulse-mid, .wave-impulse-core {
+      stroke-linecap: round;
+      animation: waveTravel 12s linear infinite;
+    }
+    .wave-impulse-soft { --pulse-start: 520px; stroke: #d88720; stroke-width: 18; stroke-dasharray: 480 2300; opacity: .30; filter: blur(7px); }
+    .wave-impulse-mid { --pulse-start: 430px; stroke: #ffd87d; stroke-width: 8; stroke-dasharray: 300 2300; opacity: .75; filter: blur(2px); }
+    .wave-impulse-core { --pulse-start: 340px; stroke: #fff5d5; stroke-width: 3; stroke-dasharray: 120 2300; opacity: 1; }
+    .wave[data-running="false"] .wave-impulse-soft,
+    .wave[data-running="false"] .wave-impulse-mid,
+    .wave[data-running="false"] .wave-impulse-core { animation-play-state: paused; }
+    @keyframes waveTravel { from { stroke-dashoffset: var(--pulse-start); } to { stroke-dashoffset: calc(var(--pulse-start) - 2000px); } }
 
-    .section { position: relative; padding: 86px 20px; overflow: clip; }
-    .section-inner { width: min(1180px, 100%); margin: 0 auto; }
+    .section { position: relative; padding: 86px 20px; overflow: hidden; overflow: clip; }
+    .section-inner { width: 100%; max-width: 1180px; min-width: 0; margin: 0 auto; }
     .section-head { margin-bottom: 34px; }
     .section-kicker { color: var(--gold); font: 700 10px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
     h2 { margin-bottom: 12px; font: 500 clamp(44px, 13vw, 76px)/.95 var(--serif); letter-spacing: -.04em; }
@@ -340,8 +382,8 @@ const ConceptStyle = createGlobalStyle`
     }
 
     @media (min-width: 980px) {
-      .header { height: 86px; padding-inline: 5vw; }
-      .brand-mark { width: 58px; }
+      .header { height: calc(86px + env(safe-area-inset-top, 0px)); padding-inline: 5vw; }
+      .brand-mark { --brand-size: 58px; }
       .menu-button { display: none; }
       .desktop-nav { display: flex !important; align-items: center; gap: clamp(20px, 2.8vw, 46px); }
       .desktop-nav a { color: var(--ivory-muted); text-decoration: none; font: 500 14px/1 var(--sans); transition: color .25s ease; }
@@ -371,9 +413,48 @@ const ConceptStyle = createGlobalStyle`
     }
     .desktop-nav { display: none; }
 
+    /* Intrinsic sizing fixes: grid tracks must be able to shrink below long German words and native form controls. */
+    .about-grid, .booking-grid, .contact-card, .ritual-grid, .form-grid, .credentials, .steps, .faq-list, .footer-inner { min-width: 0; }
+    .about-grid > *, .booking-grid > *, .contact-card > *, .ritual-grid > *, .form-grid > *, .credential > *, .gallery-grid > *, .faq-question > *, .facts div > * { min-width: 0; }
+    .about-grid, .booking-grid, .contact-card, .ritual-grid, .form-grid, .credentials, .steps, .faq-list, .footer-inner { grid-template-columns: minmax(0,1fr); }
+    .credential { grid-template-columns: 42px minmax(0,1fr) auto; }
+    .faq-question { grid-template-columns: minmax(0,1fr) 36px; }
+    .facts div { grid-template-columns: minmax(0,90px) minmax(0,1fr); }
+    h1, h2, h3, .credential span, .contact-details a span, .faq-question span:first-child { overflow-wrap: break-word; overflow-wrap: anywhere; word-break: normal; }
+    h2 { -webkit-hyphens: auto; hyphens: auto; }
+    .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
+    .service-track { min-width: 0; max-width: 100%; }
+    .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .button-primary, .button-secondary { max-width: 100%; text-align: center; white-space: normal; }
+    .menu-button { flex: 0 0 48px; }
+    @media (max-width: 719px) {
+      h2 { font-size: clamp(38px, 11vw, 62px); line-height: 1.04; }
+      .about-copy h2 { font-size: clamp(34px, 10.5vw, 56px); }
+      .portrait-card { margin: 0; }
+      .credential { padding-inline: 12px; gap: 10px; }
+      .brand-copy { font-size: clamp(13px, 4vw, 16px); }
+      .brand-copy small { letter-spacing: .15em; }
+      [data-reveal="left"]:not(.is-visible), [data-reveal="right"]:not(.is-visible) { transform: translate3d(0,24px,0); }
+      .field input, .field select, .field textarea { font-size: 16px; }
+      .field input[type="date"] { -webkit-appearance: none; appearance: none; }
+      .cookie-actions { flex-wrap: wrap; }
+      .cookie button { flex-basis: 110px; }
+    }
+    @media (min-width: 720px) {
+      .about-grid, .booking-grid, .contact-card, .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .ritual-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+      .gallery-grid { grid-template-columns: minmax(0,1.4fr) repeat(2,minmax(0,1fr)); }
+    }
+    @media (min-width: 980px) {
+      .about-grid { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); }
+      .contact-card { grid-template-columns: minmax(0,1fr); }
+      .footer-inner { grid-template-columns: minmax(0,1fr) auto; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
       [data-reveal] { opacity: 1; transform: none; filter: none; }
+      .wave-impulse-soft, .wave-impulse-mid, .wave-impulse-core { animation: none !important; opacity: 0; }
     }
 `;
 
@@ -410,6 +491,18 @@ function FullscreenMenu() {
   );
 }
 
+function SectionWave({ d }: { d: string }) {
+  return (
+    <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path className="wave-halo" d={d} fill="none" />
+      <path className="wave-base" d={d} fill="none" />
+      <path className="wave-impulse-soft" d={d} fill="none" />
+      <path className="wave-impulse-mid" d={d} fill="none" />
+      <path className="wave-impulse-core" d={d} fill="none" />
+    </svg>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -421,7 +514,7 @@ function Hero() {
         <p className="hero-copy">Persönlich abgestimmte Anwendungen in einer Atmosphäre, in der du ankommen und loslassen kannst.</p>
         <div className="actions"><a className="button-primary" href="#termin">Termin anfragen <span>↗</span></a><a className="button-secondary" href="#massagen">Massagen entdecken</a></div>
       </div>
-      <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1"><stop stopColor="#9c6a2b"/><stop offset=".48" stopColor="#ffe9aa"/><stop offset="1" stopColor="#9c6a2b"/></linearGradient><linearGradient id="impulseSoft1" gradientUnits="userSpaceOnUse" x1="-760" x2="0"><stop offset="0" stopColor="#e69a2f" stopOpacity="0"/><stop offset=".34" stopColor="#efad43" stopOpacity=".16"/><stop offset=".7" stopColor="#ffd982" stopOpacity=".62"/><stop offset=".86" stopColor="#fff5d5" stopOpacity=".9"/><stop offset="1" stopColor="#fff" stopOpacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2200 0" dur="12s" repeatCount="indefinite"/></linearGradient><linearGradient id="impulseCore1" gradientUnits="userSpaceOnUse" x1="-520" x2="0"><stop offset="0" stopColor="#ffb84e" stopOpacity="0"/><stop offset=".42" stopColor="#ffd778" stopOpacity=".12"/><stop offset=".76" stopColor="#ffe8a9" stopOpacity=".76"/><stop offset=".88" stopColor="#fffdf2"/><stop offset="1" stopColor="#fff" stopOpacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1960 0" dur="12s" repeatCount="indefinite"/></linearGradient></defs><path className="wave-base" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" fill="none" stroke="url(#g1)" strokeWidth="2"/><path className="wave-impulse-soft" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" fill="none" stroke="url(#impulseSoft1)"/><path className="wave-impulse-mid" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" fill="none" stroke="url(#impulseSoft1)"/><path className="wave-impulse-core" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" fill="none" stroke="url(#impulseCore1)"/></svg>
+      <SectionWave d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" />
     </section>
   );
 }
@@ -438,7 +531,7 @@ function ServiceRail() {
           <article className="glass-card" tabIndex={0} data-reveal="right" data-active="false"><span className="service-index">04</span><div className="service-image" data-parallax="" data-parallax-speed=".035" style={{ '--slice-x': '100%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Intensive Massage</h3><p>Für ausgewählte Bereiche und nach persönlicher Beratung.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Nach Vorgespräch</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
         </div>
       </div>
-      <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="impulseSoft2" gradientUnits="userSpaceOnUse" x1="-760" x2="0"><stop offset="0" stopColor="#e69a2f" stopOpacity="0"/><stop offset=".34" stopColor="#efad43" stopOpacity=".16"/><stop offset=".7" stopColor="#ffd982" stopOpacity=".62"/><stop offset=".86" stopColor="#fff5d5" stopOpacity=".9"/><stop offset="1" stopColor="#fff" stopOpacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2200 0" dur="12s" repeatCount="indefinite"/></linearGradient><linearGradient id="impulseCore2" gradientUnits="userSpaceOnUse" x1="-520" x2="0"><stop offset="0" stopColor="#ffb84e" stopOpacity="0"/><stop offset=".42" stopColor="#ffd778" stopOpacity=".12"/><stop offset=".76" stopColor="#ffe8a9" stopOpacity=".76"/><stop offset=".88" stopColor="#fffdf2"/><stop offset="1" stopColor="#fff" stopOpacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1960 0" dur="12s" repeatCount="indefinite"/></linearGradient></defs><path className="wave-base" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" fill="none" stroke="#b97d31" strokeWidth="2"/><path className="wave-impulse-soft" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" fill="none" stroke="url(#impulseSoft2)"/><path className="wave-impulse-mid" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" fill="none" stroke="url(#impulseSoft2)"/><path className="wave-impulse-core" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" fill="none" stroke="url(#impulseCore2)"/></svg>
+      <SectionWave d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" />
     </section>
   );
 }
@@ -448,7 +541,7 @@ function AboutTherapist() {
     <section className="section about" id="ueber">
       <div className="section-inner about-grid">
         <figure className="portrait-card" data-reveal="left"><img src="/media/images/therapist.webp" alt="Inhaberin von IMT Balance vollständig im Bild"/><figcaption className="portrait-caption"><strong>Persönlich für dich da.</strong><span>IMT Balance</span></figcaption></figure>
-        <div className="about-copy" data-reveal="right"><p className="section-kicker">Über mich</p><h2 className="gold-text">Persönliche Massagebegleitung in Hildesheim</h2><p>Jede Massage beginnt mit einem kurzen Gespräch. So entsteht eine Anwendung, die sich an deinen Wünschen, deiner bevorzugten Intensität und deinem persönlichen Wohlbefinden orientiert.</p><div className="credentials"><div className="credential"><i>✦</i><span><b>Persönlicher Ansatz</b><small>Zeit für ein ruhiges Vorgespräch</small></span><em>01</em></div><div className="credential"><i>◇</i><span><b>Ausbildungen</b><small>Platzhalter — später ergänzen</small></span><em>02</em></div><div className="credential"><i>✧</i><span><b>Zertifikate</b><small>Platzhalter — später ergänzen</small></span><em>03</em></div></div><a className="button-secondary" href="#termin">Kennenlernen &amp; anfragen</a></div>
+        <div className="about-copy" data-reveal="right"><p className="section-kicker">Über mich</p><h2 className="gold-text">Persönliche Massage&shy;begleitung in Hildesheim</h2><p>Jede Massage beginnt mit einem kurzen Gespräch. So entsteht eine Anwendung, die sich an deinen Wünschen, deiner bevorzugten Intensität und deinem persönlichen Wohlbefinden orientiert.</p><div className="credentials"><div className="credential"><i>✦</i><span><b>Persönlicher Ansatz</b><small>Zeit für ein ruhiges Vorgespräch</small></span><em>01</em></div><div className="credential"><i>◇</i><span><b>Ausbildungen</b><small>Platzhalter — später ergänzen</small></span><em>02</em></div><div className="credential"><i>✧</i><span><b>Zertifikate</b><small>Platzhalter — später ergänzen</small></span><em>03</em></div></div><a className="button-secondary" href="#termin">Kennenlernen &amp; anfragen</a></div>
       </div>
     </section>
   );
@@ -536,8 +629,19 @@ function useConceptInteractions() {
       }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
       revealTargets.forEach(element => revealObserver!.observe(element));
     }
+    const header = document.querySelector<HTMLElement>('.header')!;
+    const updateHeader = () => { header.dataset.scrolled = String(window.scrollY > 24); };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true, signal });
+
     const waves = document.querySelectorAll<SVGSVGElement>('svg.wave');
-    if (reduced) waves.forEach(wave => wave.pauseAnimations?.());
+    let waveObserver: IntersectionObserver | undefined;
+    if (!reduced && 'IntersectionObserver' in window) {
+      waveObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        entry.target.setAttribute('data-running', String(entry.isIntersecting));
+      }), { rootMargin: '120px 0px' });
+      waves.forEach(wave => waveObserver!.observe(wave));
+    }
     const parallaxTargets = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
     let parallaxFrame = 0;
     const updateParallax = () => {
@@ -655,6 +759,8 @@ function useConceptInteractions() {
     return () => {
       controller.abort();
       revealObserver?.disconnect();
+      waveObserver?.disconnect();
+      window.removeEventListener('scroll', updateHeader);
       window.cancelAnimationFrame(parallaxFrame);
       window.clearTimeout(autoTimer);
       window.clearInterval(fadeTimer);
