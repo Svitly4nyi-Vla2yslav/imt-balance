@@ -74,18 +74,6 @@ const ConceptStyle = createGlobalStyle`
       transition: background .3s ease;
     }
     .header[data-scrolled="true"] { background: rgba(8,9,10,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-    .header::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 1px;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, #946528 12%, #d9aa55 35%, #fff0bc 50%, #d9aa55 65%, #946528 88%, transparent);
-      background-size: 220% 100%;
-      box-shadow: 0 0 5px rgba(255,215,132,.75), 0 0 12px rgba(217,170,85,.42);
-      animation: headerLight 8s linear infinite alternate;
-    }
-    @keyframes headerLight { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 2; min-width: 0; }
     .brand-mark {
       --brand-size: 48px;
@@ -209,20 +197,14 @@ const ConceptStyle = createGlobalStyle`
     .button-primary:hover { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 14px 40px rgba(209, 147, 48, .3); }
     .button-secondary { border: 1px solid rgba(232,183,85,.42); color: var(--ivory); background: rgba(10,9,8,.4); backdrop-filter: blur(10px); }
     .wave { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; height: 76px; overflow: hidden; pointer-events: none; }
-    /* Ordinary SVG strokes and CSS dash animation: no SMIL or SVG filters required. */
-    .wave-halo { stroke: #d88720; stroke-width: 12; opacity: .14; filter: blur(5px); }
-    .wave-base { stroke: #d8ad61; stroke-width: 2; opacity: .78; }
-    .wave-impulse-soft, .wave-impulse-mid, .wave-impulse-core {
-      stroke-linecap: round;
-      animation: waveTravel 12s linear infinite;
-    }
-    .wave-impulse-soft { --pulse-start: 520px; stroke: #d88720; stroke-width: 18; stroke-dasharray: 480 2300; opacity: .30; filter: blur(7px); }
-    .wave-impulse-mid { --pulse-start: 430px; stroke: #ffd87d; stroke-width: 8; stroke-dasharray: 300 2300; opacity: .75; filter: blur(2px); }
-    .wave-impulse-core { --pulse-start: 340px; stroke: #fff5d5; stroke-width: 3; stroke-dasharray: 120 2300; opacity: 1; }
-    .wave[data-running="false"] .wave-impulse-soft,
-    .wave[data-running="false"] .wave-impulse-mid,
-    .wave[data-running="false"] .wave-impulse-core { animation-play-state: paused; }
-    @keyframes waveTravel { from { stroke-dashoffset: var(--pulse-start); } to { stroke-dashoffset: calc(var(--pulse-start) - 2000px); } }
+    .wave-header { bottom: -11px; height: 22px; }
+    .wave-halo { stroke: #b57c30; stroke-width: 7; opacity: .16; }
+    .wave-base { stroke: #b98d45; stroke-width: 1.35; opacity: .85; }
+    .wave-impulse-soft { stroke-width: 13; opacity: .42; }
+    .wave-impulse-mid { stroke-width: 5; opacity: .28; }
+    .wave-impulse-core { stroke-width: 1.8; opacity: 1; }
+    .wave-header .wave-base { stroke-width: 1; }
+    .wave-header .wave-impulse-core { stroke-width: 1.5; }
 
     .section { position: relative; padding: 86px 20px; overflow: hidden; overflow: clip; }
     .section-inner { width: 100%; max-width: 1180px; min-width: 0; margin: 0 auto; }
@@ -308,8 +290,10 @@ const ConceptStyle = createGlobalStyle`
     .faq-shell { position: relative; border-radius: 21px; background: rgba(18,16,14,.9); backdrop-filter: blur(14px); }
     .faq-question { width: 100%; min-height: 72px; border: 0; padding: 16px 18px; display: grid; grid-template-columns: 1fr 36px; gap: 16px; align-items: center; text-align: left; background: transparent; cursor: pointer; }
     .faq-question span:first-child { font: 500 20px/1.15 var(--serif); }
-    .plus { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(235,187,94,.4); color: var(--champagne); font-size: 22px; transition: transform .38s var(--ease-lux), background .3s ease; }
-    .faq-item[data-open="true"] .plus { transform: rotate(45deg); background: rgba(217,170,85,.12); }
+    .plus { width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; justify-self: center; align-self: center; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(235,187,94,.4); color: var(--champagne); line-height: 0; transition: background .3s ease; }
+    .plus svg { display: block; width: 16px; height: 16px; flex: 0 0 16px; transform-origin: 50% 50%; transition: transform .38s var(--ease-lux); }
+    .faq-item[data-open="true"] .plus { background: rgba(217,170,85,.12); }
+    .faq-item[data-open="true"] .plus svg { transform: rotate(45deg); }
     .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-lux); }
     .faq-item[data-open="true"] .faq-answer { grid-template-rows: 1fr; }
     .faq-answer > div { overflow: hidden; }
@@ -345,7 +329,7 @@ const ConceptStyle = createGlobalStyle`
     .footer-inner { width: min(1180px, 100%); margin: auto; display: grid; gap: 22px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
-    .sound-toggle { position: fixed; z-index: 102; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 48px; height: 48px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(235,187,94,.42); border-radius: 50%; background: rgba(8,9,10,.78); color: var(--champagne); backdrop-filter: blur(16px); cursor: pointer; box-shadow: 0 0 24px rgba(209,147,48,.12); transition: border-color .3s ease, box-shadow .3s ease, transform .3s var(--ease-lux); }
+    .sound-toggle { position: fixed; z-index: 102; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; display: grid; place-items: center; padding: 0; line-height: 1; overflow: hidden; border: 1px solid rgba(235,187,94,.42); border-radius: 50%; background: rgba(8,9,10,.78); color: var(--champagne); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; box-shadow: 0 0 24px rgba(209,147,48,.12); transition: border-color .3s ease, box-shadow .3s ease, transform .3s var(--ease-lux); }
     .sound-toggle:hover { transform: translateY(-2px); border-color: rgba(255,228,163,.78); }
     .sound-toggle::after { content: ""; position: absolute; width: 1px; height: 23px; border-radius: 99px; background: var(--champagne); box-shadow: 0 0 7px rgba(255,218,139,.6); transform: rotate(-42deg) scaleY(1); transition: transform .32s var(--ease-lux), opacity .25s ease; }
     .sound-toggle[aria-pressed="true"] { border-color: rgba(255,228,163,.78); box-shadow: 0 0 16px rgba(255,214,124,.28), inset 0 0 16px rgba(210,146,44,.1); }
@@ -389,7 +373,6 @@ const ConceptStyle = createGlobalStyle`
       .desktop-nav a { color: var(--ivory-muted); text-decoration: none; font: 500 14px/1 var(--sans); transition: color .25s ease; }
       .desktop-nav a:hover { color: var(--champagne); }
       .desktop-nav .button-secondary { min-height: 44px; color: var(--champagne); }
-      .sound-toggle { position: relative; right: auto; bottom: auto; width: 42px; height: 42px; flex: 0 0 42px; background: rgba(12,11,10,.56); }
       .hero { min-height: 100svh; align-items: center; padding: 150px 7vw 110px; }
       .hero-photo { inset: 0; background: #070808; transform: none; }
       .hero-photo picture { display: block; }
@@ -454,7 +437,7 @@ const ConceptStyle = createGlobalStyle`
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
       [data-reveal] { opacity: 1; transform: none; filter: none; }
-      .wave-impulse-soft, .wave-impulse-mid, .wave-impulse-core { animation: none !important; opacity: 0; }
+      .wave-impulse-soft, .wave-impulse-mid, .wave-impulse-core { opacity: 0; }
     }
 `;
 
@@ -469,9 +452,9 @@ function Header() {
       <nav className="desktop-nav" aria-label="Hauptnavigation">
         <a href="#massagen">Massagen</a><a href="#ueber">Über mich</a><a href="#atmosphaere">Atmosphäre</a><a href="#faq">FAQ</a><a className="button-secondary" href="#termin">Termin anfragen</a>
       </nav>
-      <button className="sound-toggle" type="button" aria-label="Entspannungsmusik abspielen" aria-pressed="false">♪</button>
       <button className="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
+    <SectionWave id="header" d="M0 45 H1440" header />
   </header>
   );
 }
@@ -491,14 +474,32 @@ function FullscreenMenu() {
   );
 }
 
-function SectionWave({ d }: { d: string }) {
+function SectionWave({ id, d, header = false }: { id: string; d: string; header?: boolean }) {
+  const pulse = 'wave-pulse-' + id;
+  const glow = 'wave-glow-' + id;
   return (
-    <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path className="wave-halo" d={d} fill="none" />
-      <path className="wave-base" d={d} fill="none" />
-      <path className="wave-impulse-soft" d={d} fill="none" />
-      <path className="wave-impulse-mid" d={d} fill="none" />
-      <path className="wave-impulse-core" d={d} fill="none" />
+    <svg className={header ? 'wave wave-header' : 'wave'} viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={pulse} data-wave-gradient="" gradientUnits="userSpaceOnUse" x1="-560" y1="0" x2="0" y2="0" spreadMethod="pad">
+          <stop offset="0" stopColor="#d88720" stopOpacity="0" />
+          <stop offset=".14" stopColor="#d88720" stopOpacity=".025" />
+          <stop offset=".30" stopColor="#e9a43e" stopOpacity=".18" />
+          <stop offset=".43" stopColor="#ffd98c" stopOpacity=".67" />
+          <stop offset=".50" stopColor="#fff5d5" stopOpacity="1" />
+          <stop offset=".57" stopColor="#ffd98c" stopOpacity=".67" />
+          <stop offset=".70" stopColor="#e9a43e" stopOpacity=".18" />
+          <stop offset=".86" stopColor="#d88720" stopOpacity=".025" />
+          <stop offset="1" stopColor="#d88720" stopOpacity="0" />
+        </linearGradient>
+        <filter id={glow} filterUnits="userSpaceOnUse" x="-80" y="-80" width="1600" height="250" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <path className="wave-halo" d={d} fill="none" vectorEffect="non-scaling-stroke" filter={'url(#' + glow + ')'} />
+      <path className="wave-base" d={d} fill="none" vectorEffect="non-scaling-stroke" />
+      <path className="wave-impulse-soft" d={d} fill="none" vectorEffect="non-scaling-stroke" stroke={'url(#' + pulse + ')'} filter={'url(#' + glow + ')'} />
+      <path className="wave-impulse-mid" d={d} fill="none" vectorEffect="non-scaling-stroke" stroke={'url(#' + pulse + ')'} filter={'url(#' + glow + ')'} />
+      <path className="wave-impulse-core" d={d} fill="none" vectorEffect="non-scaling-stroke" stroke={'url(#' + pulse + ')'} />
     </svg>
   );
 }
@@ -514,7 +515,7 @@ function Hero() {
         <p className="hero-copy">Persönlich abgestimmte Anwendungen in einer Atmosphäre, in der du ankommen und loslassen kannst.</p>
         <div className="actions"><a className="button-primary" href="#termin">Termin anfragen <span>↗</span></a><a className="button-secondary" href="#massagen">Massagen entdecken</a></div>
       </div>
-      <SectionWave d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" />
+      <SectionWave id="hero" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" />
     </section>
   );
 }
@@ -531,7 +532,7 @@ function ServiceRail() {
           <article className="glass-card" tabIndex={0} data-reveal="right" data-active="false"><span className="service-index">04</span><div className="service-image" data-parallax="" data-parallax-speed=".035" style={{ '--slice-x': '100%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Intensive Massage</h3><p>Für ausgewählte Bereiche und nach persönlicher Beratung.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Nach Vorgespräch</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
         </div>
       </div>
-      <SectionWave d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" />
+      <SectionWave id="services" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" />
     </section>
   );
 }
@@ -567,10 +568,10 @@ function FaqAccordion() {
   return (
     <section className="section faq" id="faq">
       <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Gut vorbereitet</p><h2 className="gold-text">Häufige Fragen zur Massage</h2></header><div className="faq-list" data-reveal="">
-        <article className="faq-item" data-open="true"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="true"><span>Wie bereite ich mich auf den Termin vor?</span><span className="plus">+</span></button><div className="faq-answer"><div><p>Komm am besten ein paar Minuten früher und trage bequeme Kleidung. Alles Weitere besprechen wir vor Ort in Ruhe.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Welche Massage passt zu mir?</span><span className="plus">+</span></button><div className="faq-answer"><div><p>Das klären wir gemeinsam in einem kurzen Vorgespräch. Deine Wünsche und die gewünschte Intensität stehen dabei im Mittelpunkt.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Wie kann ich bezahlen?</span><span className="plus">+</span></button><div className="faq-answer"><div><p>Die verfügbaren Zahlungsarten werden vor der verbindlichen Terminbestätigung transparent mitgeteilt.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Kann ich meinen Termin verschieben?</span><span className="plus">+</span></button><div className="faq-answer"><div><p>Ja. Melde dich bitte möglichst frühzeitig, damit wir gemeinsam einen neuen Termin finden können.</p></div></div></div></article>
+        <article className="faq-item" data-open="true"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="true"><span>Wie bereite ich mich auf den Termin vor?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Komm am besten ein paar Minuten früher und trage bequeme Kleidung. Alles Weitere besprechen wir vor Ort in Ruhe.</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Welche Massage passt zu mir?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Das klären wir gemeinsam in einem kurzen Vorgespräch. Deine Wünsche und die gewünschte Intensität stehen dabei im Mittelpunkt.</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Wie kann ich bezahlen?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Die verfügbaren Zahlungsarten werden vor der verbindlichen Terminbestätigung transparent mitgeteilt.</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Kann ich meinen Termin verschieben?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Ja. Melde dich bitte möglichst frühzeitig, damit wir gemeinsam einen neuen Termin finden können.</p></div></div></div></article>
       </div></div>
     </section>
   );
@@ -592,7 +593,7 @@ function Footer() {
 
 function AudioAndCookies() {
   return (
-    <><audio id="background-audio" src={asset2} preload="auto" loop /><div className="cookie" id="cookie-settings" role="dialog" aria-label="Cookie-Einstellungen" data-hidden="false"><p>Wir verwenden notwendige Cookies. Die Entspannungsmusik kann jederzeit über die Noten-Taste pausiert werden.</p><div className="cookie-actions"><button type="button" data-cookie="accept">Alle akzeptieren</button><button type="button" data-cookie="necessary">Nur notwendige</button></div></div></>
+    <><button className="sound-toggle" type="button" aria-label="Entspannungsmusik abspielen" aria-pressed="false">♪</button><audio id="background-audio" src={asset2} preload="auto" loop /><div className="cookie" id="cookie-settings" role="dialog" aria-label="Cookie-Einstellungen" data-hidden="false"><p>Wir verwenden notwendige Cookies. Die Entspannungsmusik kann jederzeit über die Noten-Taste pausiert werden.</p><div className="cookie-actions"><button type="button" data-cookie="accept">Alle akzeptieren</button><button type="button" data-cookie="necessary">Nur notwendige</button></div></div></>
   );
 }
 
@@ -634,13 +635,50 @@ function useConceptInteractions() {
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true, signal });
 
-    const waves = document.querySelectorAll<SVGSVGElement>('svg.wave');
+    // Animate the actual gradient coordinates, rather than SVG dashes or SMIL.
+    // The full path remains continuous, including when a browser skips a frame.
+    const waves = [...document.querySelectorAll<SVGSVGElement>('svg.wave')].map(svg => ({
+      svg, gradient: svg.querySelector<SVGLinearGradientElement>('[data-wave-gradient]')!,
+      visible: true, elapsed: 0
+    }));
     let waveObserver: IntersectionObserver | undefined;
-    if (!reduced && 'IntersectionObserver' in window) {
-      waveObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        entry.target.setAttribute('data-running', String(entry.isIntersecting));
-      }), { rootMargin: '120px 0px' });
-      waves.forEach(wave => waveObserver!.observe(wave));
+    let waveFrame = 0;
+    let lastWaveTime: number | undefined;
+    const animateWaves = (now: number) => {
+      waveFrame = 0;
+      const delta = lastWaveTime === undefined ? 0 : Math.min(now - lastWaveTime, 100);
+      lastWaveTime = now;
+      waves.forEach(wave => {
+        if (!wave.visible) return;
+        wave.elapsed = (wave.elapsed + delta) % 12000;
+        const center = -280 + 2000 * wave.elapsed / 12000;
+        wave.gradient.setAttribute('x1', (center - 280).toFixed(2));
+        wave.gradient.setAttribute('x2', (center + 280).toFixed(2));
+      });
+      if (!document.hidden && waves.some(wave => wave.visible)) {
+        waveFrame = window.requestAnimationFrame(animateWaves);
+      } else lastWaveTime = undefined;
+    };
+    const syncWaveAnimation = () => {
+      if (reduced || document.hidden || !waves.some(wave => wave.visible)) {
+        window.cancelAnimationFrame(waveFrame);
+        waveFrame = 0;
+        lastWaveTime = undefined;
+      } else if (!waveFrame) waveFrame = window.requestAnimationFrame(animateWaves);
+    };
+    if (!reduced) {
+      if ('IntersectionObserver' in window) {
+        waveObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const wave = waves.find(item => item.svg === entry.target);
+            if (wave) wave.visible = entry.isIntersecting;
+          });
+          syncWaveAnimation();
+        }, { rootMargin: '120px 0px' });
+        waves.forEach(wave => waveObserver!.observe(wave.svg));
+      }
+      document.addEventListener('visibilitychange', syncWaveAnimation);
+      syncWaveAnimation();
     }
     const parallaxTargets = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
     let parallaxFrame = 0;
@@ -760,6 +798,8 @@ function useConceptInteractions() {
       controller.abort();
       revealObserver?.disconnect();
       waveObserver?.disconnect();
+      window.cancelAnimationFrame(waveFrame);
+      document.removeEventListener('visibilitychange', syncWaveAnimation);
       window.removeEventListener('scroll', updateHeader);
       window.cancelAnimationFrame(parallaxFrame);
       window.clearTimeout(autoTimer);
