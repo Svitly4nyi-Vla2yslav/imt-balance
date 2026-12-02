@@ -87,6 +87,7 @@
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
     .brand-copy { display: grid; line-height: 1; letter-spacing: .14em; font-family: var(--serif); color: var(--champagne); }
     .brand-copy small { margin-top: 5px; font: 600 8px/1 var(--sans); letter-spacing: .23em; color: var(--ivory-muted); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
     .menu-button {
       position: relative;
       z-index: 102;
@@ -303,7 +304,12 @@
     .footer-inner { width: min(1180px, 100%); margin: auto; display: grid; gap: 22px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
-    .sound-toggle { position: fixed; z-index: 80; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 48px; height: 48px; border: 1px solid rgba(235,187,94,.42); border-radius: 50%; background: rgba(8,9,10,.78); backdrop-filter: blur(16px); cursor: pointer; box-shadow: 0 0 24px rgba(209,147,48,.12); }
+    .sound-toggle { position: fixed; z-index: 102; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 48px; height: 48px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(235,187,94,.42); border-radius: 50%; background: rgba(8,9,10,.78); color: var(--champagne); backdrop-filter: blur(16px); cursor: pointer; box-shadow: 0 0 24px rgba(209,147,48,.12); transition: border-color .3s ease, box-shadow .3s ease, transform .3s var(--ease-lux); }
+    .sound-toggle:hover { transform: translateY(-2px); border-color: rgba(255,228,163,.78); }
+    .sound-toggle::after { content: ""; position: absolute; width: 1px; height: 23px; border-radius: 99px; background: var(--champagne); box-shadow: 0 0 7px rgba(255,218,139,.6); transform: rotate(-42deg) scaleY(1); transition: transform .32s var(--ease-lux), opacity .25s ease; }
+    .sound-toggle[aria-pressed="true"] { border-color: rgba(255,228,163,.78); box-shadow: 0 0 16px rgba(255,214,124,.28), inset 0 0 16px rgba(210,146,44,.1); }
+    .sound-toggle[aria-pressed="true"]::after { opacity: 0; transform: rotate(-42deg) scaleY(0); }
+    .sound-toggle[data-blocked="true"] { animation: soundPrompt 1.8s ease-in-out infinite; }
     .cookie { position: fixed; z-index: 120; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 16px; border: 1px solid rgba(235,187,94,.4); border-radius: 22px; background: rgba(15,13,11,.94); backdrop-filter: blur(20px); box-shadow: 0 24px 80px #0008; transition: transform .45s var(--ease-lux), opacity .35s ease; }
     .cookie[data-hidden="true"] { transform: translateY(120%); opacity: 0; pointer-events: none; }
     .cookie p { margin-bottom: 12px; color: var(--ivory-muted); font-size: 11px; }
@@ -319,6 +325,7 @@
     @keyframes orbit { to { transform: rotate(1turn); } }
     @keyframes shimmer { to { background-position: -220% 0; } }
     @keyframes cardBorderOrbit { to { transform: rotate(1turn); } }
+    @keyframes soundPrompt { 50% { box-shadow: 0 0 28px rgba(255,201,97,.42); } }
 
     @media (min-width: 720px) {
       .hero { padding-inline: 8vw; }
@@ -341,6 +348,7 @@
       .desktop-nav a { color: var(--ivory-muted); text-decoration: none; font: 500 14px/1 var(--sans); transition: color .25s ease; }
       .desktop-nav a:hover { color: var(--champagne); }
       .desktop-nav .button-secondary { min-height: 44px; color: var(--champagne); }
+      .sound-toggle { position: relative; right: auto; bottom: auto; width: 42px; height: 42px; flex: 0 0 42px; background: rgba(12,11,10,.56); }
       .hero { min-height: 100svh; align-items: center; padding: 150px 7vw 110px; }
       .hero-photo { inset: 0; background: #070808; transform: none; }
       .hero-photo picture { display: block; }
@@ -354,6 +362,12 @@
       .glass-card { min-height: 520px; }
       .about-grid { grid-template-columns: .82fr 1.18fr; gap: 7vw; }
       .faq-list { width: min(820px, 100%); margin: 0 auto; }
+      .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 28px; }
+      .booking-card, .contact-card { min-height: 560px; height: 100%; }
+      .contact-card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 14px; padding: 22px; border: 1px solid rgba(235,187,94,.27); border-radius: 28px; background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); backdrop-filter: blur(18px); box-shadow: inset 0 1px rgba(255,255,255,.12), 0 24px 70px rgba(0,0,0,.3); }
+      .contact-card .map { min-height: 0; height: 100%; border-radius: 20px; box-shadow: inset 0 1px rgba(255,255,255,.35); }
+      .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-details a { min-height: 84px; }
       .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
     }
     .desktop-nav { display: none; }
@@ -371,10 +385,13 @@
       <span class="brand-mark"><img src="../imt-balance-site/public/media/images/brand-seal.svg" alt="" /></span>
       <span class="brand-copy">IMT BALANCE<small>MASSAGE · HILDESHEIM</small></span>
     </a>
-    <nav class="desktop-nav" aria-label="Hauptnavigation">
-      <a href="#massagen">Massagen</a><a href="#ueber">Über mich</a><a href="#atmosphaere">Atmosphäre</a><a href="#faq">FAQ</a><a class="button-secondary" href="#termin">Termin anfragen</a>
-    </nav>
-    <button class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="header-actions">
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="#massagen">Massagen</a><a href="#ueber">Über mich</a><a href="#atmosphaere">Atmosphäre</a><a href="#faq">FAQ</a><a class="button-secondary" href="#termin">Termin anfragen</a>
+      </nav>
+      <button class="sound-toggle" type="button" aria-label="Entspannungsmusik abspielen" aria-pressed="false">♪</button>
+      <button class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <div class="menu-overlay" id="menu" aria-hidden="true">
@@ -444,8 +461,8 @@
   </main>
 
   <footer><div class="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Designkonzept — Inhalte und rechtliche Angaben sind Platzhalter.</div><nav class="footer-links"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav></div></footer>
-  <button class="sound-toggle" type="button" aria-label="Entspannungsmusik einschalten" aria-pressed="false">♪</button>
-  <div class="cookie" role="dialog" aria-label="Cookie-Einstellungen" data-hidden="false"><p>Wir verwenden notwendige Cookies. Optionale Funktionen wie Musik werden erst nach deiner Zustimmung aktiviert.</p><div class="cookie-actions"><button type="button" data-cookie="accept">Alle akzeptieren</button><button type="button" data-cookie="necessary">Nur notwendige</button></div></div>
+  <audio id="background-audio" src="assets/lass-den-alltag-einfach-ziehen.mp3" preload="auto" loop></audio>
+  <div class="cookie" role="dialog" aria-label="Cookie-Einstellungen" data-hidden="false"><p>Wir verwenden notwendige Cookies. Die Entspannungsmusik kann jederzeit über die Noten-Taste pausiert werden.</p><div class="cookie-actions"><button type="button" data-cookie="accept">Alle akzeptieren</button><button type="button" data-cookie="necessary">Nur notwendige</button></div></div>
 
   <script>
     const body = document.body;
@@ -532,28 +549,64 @@
     }));
 
     const sound = document.querySelector('.sound-toggle');
-    let audio;
-    sound.addEventListener('click', async () => {
-      if (!audio) {
-        audio = new Audio('../imt-balance-site/public/media/audio/ambient-loop.mp3');
-        audio.loop = true;
-        audio.volume = 0;
+    const audio = document.querySelector('#background-audio');
+    const targetVolume = .5;
+    const autoStartDelay = 5500;
+    let soundEnabled = true;
+    let autoStartDue = false;
+    let fadeTimer = 0;
+
+    const updateSoundControl = (playing, blocked = false) => {
+      sound.setAttribute('aria-pressed', String(playing));
+      sound.setAttribute('aria-label', playing ? 'Entspannungsmusik pausieren' : 'Entspannungsmusik abspielen');
+      sound.dataset.blocked = String(blocked);
+    };
+
+    const fadeAudioIn = () => {
+      window.clearInterval(fadeTimer);
+      audio.volume = 0;
+      fadeTimer = window.setInterval(() => {
+        audio.volume = Math.min(targetVolume, audio.volume + .025);
+        if (audio.volume >= targetVolume) window.clearInterval(fadeTimer);
+      }, 150);
+    };
+
+    const startAudio = async () => {
+      if (!soundEnabled) return;
+      try {
+        audio.muted = false;
+        await audio.play();
+        fadeAudioIn();
+        updateSoundControl(true);
+      } catch {
+        updateSoundControl(false, true);
       }
-      if (!audio.paused) {
+    };
+
+    window.setTimeout(() => {
+      autoStartDue = true;
+      startAudio();
+    }, autoStartDelay);
+
+    const retryBlockedAutoplay = (event) => {
+      const soundWasTargeted = event.target instanceof Element && event.target.closest('.sound-toggle');
+      if (!autoStartDue || !soundEnabled || !audio.paused || soundWasTargeted) return;
+      startAudio();
+    };
+    document.addEventListener('pointerdown', retryBlockedAutoplay, { passive: true });
+    document.addEventListener('keydown', retryBlockedAutoplay);
+
+    sound.addEventListener('click', () => {
+      if (!audio.paused && !audio.muted) {
+        soundEnabled = false;
+        window.clearInterval(fadeTimer);
         audio.pause();
-        sound.setAttribute('aria-pressed', 'false');
-        sound.textContent = '♪';
+        updateSoundControl(false);
         return;
       }
-      await audio.play();
-      sound.setAttribute('aria-pressed', 'true');
-      sound.textContent = 'Ⅱ';
-      let level = 0;
-      const fade = window.setInterval(() => {
-        level = Math.min(.5, level + .025);
-        audio.volume = level;
-        if (level >= .5) window.clearInterval(fade);
-      }, 150);
+      soundEnabled = true;
+      autoStartDue = true;
+      startAudio();
     });
   </script>
 </body>

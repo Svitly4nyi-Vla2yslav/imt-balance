@@ -103,7 +103,7 @@ The new direction is **quiet luxury**, not decorative “gold everywhere”. Gol
 | FAQ answer | Tap | Grid row 0fr → 1fr | 450 ms | Luxury ease |
 | FAQ border | Item open | Conic border rotation | 10 s | Linear infinite |
 | Form success | Valid submit | Form replaced by confirmation | 420 ms target | Ease-out |
-| Audio | User opt-in | Volume 0 → 0.5 | 3 s | Linear staged fade |
+| Audio | 5.5 s after load, with browser-policy fallback | Volume 0 → 0.5 | 3 s | Linear staged fade |
 
 All non-essential transforms and infinite loops are neutralised when `prefers-reduced-motion: reduce` is active.
 
@@ -114,16 +114,18 @@ All non-essential transforms and infinite loops are neutralised when `prefers-re
 - In the prototype, a valid submission resets the fields, hides the form and reveals a success message.
 - Production implementation must connect to a real endpoint before claiming that an SMS was sent.
 - Do not place a sensitive medical-history field in the public booking form.
+- At desktop widths, the form and location panel use a symmetric two-column grid with equal outer height, radius, border treatment and glass depth.
+- The phone number and external map action stay inside the location card below the live map instead of floating as unrelated cards.
 
 ## 8. Sound behaviour
 
-Modern browsers block reliable audible autoplay. The production-safe pattern is:
+Modern browsers may block audible autoplay. The prototype therefore:
 
-1. Load the loop silently after the page is ready.
-2. Ask for explicit sound consent or wait for the first user gesture.
-3. Start at volume 0 and fade to 0.5 over approximately 3 seconds.
-4. Keep a persistent visible mute control.
-5. Remember the choice only after cookie consent.
+1. Preloads the supplied music file and attempts playback 5.5 seconds after page load.
+2. Starts at volume 0 and fades to 0.5 over approximately 3 seconds.
+3. If the browser blocks autoplay, marks the control as waiting and retries after the next user interaction.
+4. Keeps one accessible play/pause control in the desktop header and in the fixed lower mobile position.
+5. Uses the same audio element for automatic playback and manual control so the state remains synchronized.
 
 ## 9. Content and legal safety
 
