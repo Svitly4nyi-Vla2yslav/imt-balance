@@ -62,11 +62,19 @@ The new direction is **quiet luxury**, not decorative “gold everywhere”. Gol
 
 - Minimum height: `100svh` on mobile and desktop.
 - Therapist is naturally integrated into the room, not layered as a visible cutout.
-- Therapist is placed around 68% of the desktop width.
-- Massage table occupies the lower third and stays below the therapist’s waist/chest.
+- Desktop uses a wide scene with the therapist around 68% of the width.
+- Mobile uses a dedicated 9:16 photograph instead of cropping the desktop asset. The therapist, both hands, table and room remain visible together.
+- Massage table occupies the lower part of the frame and stays below the therapist’s upper body.
 - Left 38% remains dark and calm for the headline.
 - On mobile, the image is cropped around the therapist and table while the text sits in the lower readable zone.
 - The hero uses a generated project asset without text or logo, allowing responsive composition in CSS.
+- On desktop, the full scene is scaled to 96.5% and aligned to the top so the therapist's head remains inside the viewport; the wider text block may intentionally overlap the darker part of the photograph.
+
+## 4.1 Responsive portrait and headings
+
+- The about portrait follows the source image's natural ratio with a compact `4 / 5` card. Fixed minimum heights and internal padding are avoided, and `object-fit: contain` keeps the complete figure visible without a large empty area above it.
+- FAQ headings use a 1.08 line height with extra descender padding, preventing letters such as `g` from being clipped by the section boundary.
+- Page and section headings are concise, descriptive and location-aware without repeating the same keyword unnaturally.
 
 ## 5. Glass card system
 
@@ -87,7 +95,7 @@ The new direction is **quiet luxury**, not decorative “gold everywhere”. Gol
 | Menu overlay | Tap | Fade + 12 px vertical settle | 420–550 ms | Ease / luxury ease |
 | Hero content | Page load | Fade, 38 px rise, blur clear | 720–820 ms | Luxury ease |
 | Gold headline | Continuous | Background-position shimmer | 8 s | Linear infinite |
-| Section wave | Continuous | 520 px blurred comet tail plus bright 210 px head travels in one direction | 10.5 s | Linear infinite |
+| Section wave | Continuous | Transparent SVG gradients travel in one direction; the impulse dissolves smoothly at both ends with 16 px / 7 px / 2.8 px glow layers | 12 s | Linear infinite |
 | Cards | First viewport entry | Fade, 38 px rise or 44 px side entry | 720–820 ms | Luxury ease |
 | Card hover/focus/touch | Interaction | 8 px lift, rotating luminous border, stronger glass and 10.5% image scale | 550–1100 ms | Luxury ease / 9 s border loop |
 | Image parallax | Scroll | Background displacement clamped to ±28 px | Per animation frame | Speed .018–.035 |
