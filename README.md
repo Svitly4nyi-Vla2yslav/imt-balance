@@ -10,4 +10,13 @@ npm install
 npm run dev
 ```
 
-Production build: `npm run build`.
+## Check and preview a production build
+
+From `imt-balance-site/`, run:
+
+```bash
+npm run build
+npm run preview
+```
+
+The build checks TypeScript before generating `imt-balance-site/dist/`. Open the URL printed by Vite to review the built site locally. This does not deploy it.
