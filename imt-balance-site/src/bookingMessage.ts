@@ -1,5 +1,5 @@
 export const whatsapp = 'https://wa.me/491753591969';
-export const instagramDirect = 'https://www.instagram.com/direct/t/18088337870197528/';
+export const instagramDirect = 'https://ig.me/m/imt.balanse';
 export const instagramProfile = 'https://www.instagram.com/imt.balanse/';
 
 export const languages = { de: 'Deutsch', uk: 'Українська', ru: 'Русский' };

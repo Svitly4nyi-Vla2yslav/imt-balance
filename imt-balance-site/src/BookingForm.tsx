@@ -1,7 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import './servicePicker.css';
+import { useRef, useState, type FormEvent } from 'react';
 import { buildBookingMessage, detectLanguage, instagramDirect, instagramProfile, languages, serviceGroups, services, whatsapp } from './bookingMessage';
 
 export function BookingForm() {
+  const picker = useRef<HTMLDialogElement>(null);
+  const [service, setService] = useState<keyof typeof services | ''>('');
+  const [serviceError, setServiceError] = useState(false);
   const [selection, setSelection] = useState<keyof typeof languages | 'auto'>('auto');
   const [message, setMessage] = useState('');
   const [channel, setChannel] = useState<'whatsapp' | 'instagram'>('whatsapp');
@@ -22,6 +26,11 @@ export function BookingForm() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!service) {
+      setServiceError(true);
+      picker.current?.showModal();
+      return;
+    }
     const text = buildBookingMessage(new FormData(event.currentTarget), language);
     if (channel === 'whatsapp') {
       window.open(`${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
@@ -36,16 +45,37 @@ export function BookingForm() {
     <form id="booking-form" onSubmit={submit} onChange={() => { setDraft(''); setStatus(''); }}>
       <div className="form-grid">
         <div className="field field-wide">
-          <label htmlFor="service">Massage</label>
-          <select id="service" name="service" required defaultValue="">
-            <option value="">Bitte auswählen</option>
-            {serviceGroups.map(group => <optgroup key={group.title} label={group.title}>
-              {group.ids.map(id => {
-                const service = services[id];
-                return <option key={id} value={id}>{service.de} · {service.minutes} Min. · {service.price} €</option>;
-              })}
-            </optgroup>)}
-          </select>
+          <span id="service-label">Massage</span>
+          <input type="hidden" name="service" value={service} />
+          <button type="button" className="service-picker-trigger" aria-haspopup="dialog"
+            aria-labelledby="service-label service-choice" aria-invalid={serviceError}
+            aria-describedby={serviceError ? 'service-error' : undefined} onClick={() => picker.current?.showModal()}>
+            <span id="service-choice">{service ? services[service].de : 'Massage auswählen'}</span><span aria-hidden="true">⌄</span>
+          </button>
+          {serviceError && <p id="service-error" role="alert">Bitte wähle eine Massage aus.</p>}
+          <dialog ref={picker} className="service-picker" aria-labelledby="service-picker-title">
+            <header>
+              <h2 id="service-picker-title">Massage auswählen</h2>
+              <button type="button" aria-label="Auswahl schließen" onClick={() => picker.current?.close()}>×</button>
+            </header>
+            <div className="service-picker-list">
+              {serviceGroups.map(group => <section key={group.title}>
+                <h3>{group.title}</h3>
+                {group.ids.map(id => {
+                  const option = services[id];
+                  return <button type="button" key={id} aria-pressed={id === service} onClick={() => {
+                    setService(id);
+                    setServiceError(false);
+                    setDraft('');
+                    setStatus('');
+                    picker.current?.close();
+                  }}>
+                    <span>{option.de}</span><span>{option.minutes} Min.</span><strong>{option.price} €</strong>
+                  </button>;
+                })}
+              </section>)}
+            </div>
+          </dialog>
         </div>
         <div className="field"><label htmlFor="date">Wunschdatum</label><input id="date" name="date" type="date" required /></div>
         <div className="field">
@@ -78,14 +108,14 @@ export function BookingForm() {
         </div>
         <label className="consent"><input type="checkbox" required /><span>Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.</span></label>
         <button className="button-primary submit" type="submit">{channel === 'whatsapp' ? 'In WhatsApp öffnen' : 'Text kopieren und Instagram öffnen'} <span aria-hidden="true">↗</span></button>
-        {channel === 'instagram' && <p className="field-wide">Füge den vorbereiteten Text im Instagram-Chat ein und sende ihn ab.</p>}
+        {channel === 'instagram' && <p className="field-wide">Füge den vorbereiteten Text im Chat mit @imt.balanse ein und sende ihn ab.</p>}
         {draft && <div className="field field-wide">
           <p role="status">{status}</p>
           <label htmlFor="instagram-draft">Vorbereitete Nachricht</label>
           <textarea id="instagram-draft" readOnly value={draft} onFocus={event => event.currentTarget.select()} />
           <button type="button" className="button-secondary" onClick={() => void copyDraft(draft)}>Text kopieren</button>
           <a href={instagramDirect} target="_blank" rel="noreferrer">Instagram Direct öffnen ↗</a>
-          <a href={instagramProfile} target="_blank" rel="noreferrer">Chat über das Instagram-Profil starten ↗</a>
+          <a href={instagramProfile} target="_blank" rel="noreferrer">Profil @imt.balanse öffnen und „Nachricht“ wählen ↗</a>
         </div>}
       </div>
     </form>

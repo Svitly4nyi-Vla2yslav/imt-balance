@@ -1,0 +1,41 @@
+body:has(.service-picker[open]) { overflow: hidden; }
+#service-label { color: var(--ivory-muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+.service-picker-trigger {
+  width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; text-align: left; padding: 12px 14px; border: 1px solid rgba(235,187,94,.25);
+  border-radius: 15px; color: var(--ivory); background: rgba(5,6,6,.45); cursor: pointer;
+}
+.service-picker {
+  position: fixed; inset: 0; width: min(38rem, 100%); max-width: none; max-height: 85dvh;
+  margin: auto; padding: 0; overflow: hidden; border: 1px solid #6f562e; border-radius: 20px;
+  color: #fff3db; background: #14110e; color-scheme: dark;
+}
+.service-picker[open] { display: flex; flex-direction: column; }
+.service-picker::backdrop { background: rgb(0 0 0 / 70%); }
+.service-picker header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid #6f562e;
+}
+.service-picker #service-picker-title { margin: 0; font-size: clamp(24px, 6vw, 36px); line-height: 1.15; }
+.service-picker button { color: inherit; cursor: pointer; }
+.service-picker header button {
+  flex: 0 0 44px; height: 44px; border: 1px solid #6f562e; border-radius: 50%;
+  font-size: 24px; background: #221a13;
+}
+.service-picker-list {
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.service-picker-list h3 { margin: 20px 0 8px; color: #f0cb8b; font-size: 16px; }
+.service-picker-list button {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 4.1em 2.8em; align-items: center;
+  gap: 8px; min-height: 52px; text-align: left; padding: 10px; border: 0;
+  border-bottom: 1px solid #503c24; background: #1d1711; font-size: 14px; overflow-wrap: anywhere;
+}
+.service-picker-list button > :is(span:nth-child(2), strong) { text-align: right; white-space: nowrap; }
+.service-picker-list button strong { color: #f0cb8b; }
+.service-picker-list button[aria-pressed="true"], .service-picker-list button:hover { background: #392919; }
+@media (width < 980px) {
+  .service-picker { width: 100%; height: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+}
