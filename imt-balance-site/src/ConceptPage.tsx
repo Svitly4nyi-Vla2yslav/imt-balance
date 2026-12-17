@@ -1,3 +1,4 @@
+import { DeveloperCredit } from './DeveloperCredit';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
@@ -730,7 +731,7 @@ function BookingSection() {
 
 function Footer() {
   return (
-    <footer><div className="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Massage · Entspannung · Wohlbefinden</div><nav className="footer-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href={instagramProfile} target="_blank" rel="noreferrer">Instagram ↗</a><a href="#cookie-settings" data-cookie-open="">Cookie-Einstellungen</a></nav></div></footer>
+    <footer><div className="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Massage · Entspannung · Wohlbefinden</div><nav className="footer-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href={instagramProfile} target="_blank" rel="noreferrer">Instagram ↗</a><a href="#cookie-settings" data-cookie-open="">Cookie-Einstellungen</a></nav></div><DeveloperCredit /></footer>
   );
 }
 

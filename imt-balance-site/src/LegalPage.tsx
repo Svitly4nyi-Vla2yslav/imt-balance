@@ -1,3 +1,4 @@
+import { DeveloperCredit } from './DeveloperCredit';
 import * as S from './LegalPage.styled';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -18,7 +19,7 @@ export function LegalPage({ kind }: LegalPageProps) {
         {privacy ? <PrivacyContent /> : <ImprintContent />}
         <a href={import.meta.env.BASE_URL}>← Zurück zu IMT Balance</a>
       </S.Content>
-      <S.Footer><p>© {new Date().getFullYear()} IMT Balance · Hildesheim</p></S.Footer>
+      <S.Footer><p>© {new Date().getFullYear()} IMT Balance · Hildesheim</p><DeveloperCredit /></S.Footer>
     </S.Page>
   );
 }
