@@ -23,10 +23,25 @@ export function LegalPage({ kind }: LegalPageProps) {
   );
 }
 
+function StudioAddress() {
+  return <>Irina Pavlenko<br />IMT Balance<br />Heinrichstraße 26<br />31137 Hildesheim<br />Deutschland</>;
+}
+
+function StudioPhone() {
+  return <a href="tel:+491753591969">+49 175 359 19 69</a>;
+}
+
 function ImprintContent() {
-  return <><p><strong>Angaben gemäß § 5 DDG</strong></p><p>[Vollständiger Name der Betreiberin]<br />[Straße und Hausnummer]<br />[Postleitzahl und Ort]<br />Deutschland</p><h2>Kontakt</h2><p>Telefon: <a href="tel:+491753591969">+49 175 359 19 69</a><br />E-Mail: [E-Mail-Adresse ergänzen]</p><h2>Verantwortlich für den Inhalt</h2><p>[Vollständiger Name und ladungsfähige Anschrift]</p><S.Notice><strong>Vor der Veröffentlichung ergänzen:</strong> Betreiberin, ladungsfähige Adresse, E-Mail-Adresse und gegebenenfalls weitere gesetzlich erforderliche Angaben. Diese Musterseite ist noch kein vollständiges Impressum.</S.Notice></>;
+  return <>
+    <p><strong>Angaben gemäß § 5 DDG</strong></p>
+    <p><StudioAddress /></p>
+    <h2>Kontakt</h2>
+    <p>Telefon: <StudioPhone /></p>
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p><StudioAddress /></p>
+  </>;
 }
 
 function PrivacyContent() {
-  return <><p><strong>Verantwortliche Stelle</strong><br />[Vollständiger Name der Betreiberin]<br />[Ladungsfähige Anschrift]<br />E-Mail: [E-Mail-Adresse ergänzen]</p><h2>Hosting und Serverprotokolle</h2><p>Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten, um die Website auszuliefern und die Sicherheit des Betriebs zu gewährleisten.</p><h2>Terminanfrage über WhatsApp und Instagram</h2><p>Die Website verarbeitet die Formulareingaben im Browser. Bei WhatsApp wird der vorbereitete Text an WhatsApp übergeben. Bei Instagram kannst du den Text aus der Zwischenablage in den Chat einfügen. Die Anfrage sendest du selbst im jeweiligen Dienst. Dort gelten die Datenschutzinformationen des jeweiligen Anbieters.</p><h2>Externe Dienste</h2><p>Die Karte von OpenStreetMap wird erst nach Auswahl von „Karte laden“ eingebettet. Links zu Google Maps und den Messenger-Diensten öffnen externe Angebote.</p><h2>Ihre Rechte</h2><p>Im Rahmen der gesetzlichen Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.</p><S.Notice><strong>Vor der Veröffentlichung prüfen und ergänzen:</strong> Betreiberin und Kontaktdaten, Hosting-Anbieter, tatsächliche Server- und Formularverarbeitung sowie Speicherfristen.</S.Notice></>;
+  return <><p><strong>Verantwortliche Stelle</strong><br /><StudioAddress /><br />Telefon: <StudioPhone /></p><h2>Hosting und Serverprotokolle</h2><p>Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten, um die Website auszuliefern und die Sicherheit des Betriebs zu gewährleisten.</p><h2>Terminanfrage über WhatsApp und Instagram</h2><p>Die Website verarbeitet die Formulareingaben im Browser. Bei WhatsApp wird der vorbereitete Text an WhatsApp übergeben. Bei Instagram kannst du den Text aus der Zwischenablage in den Chat einfügen. Die Anfrage sendest du selbst im jeweiligen Dienst. Dort gelten die Datenschutzinformationen des jeweiligen Anbieters.</p><h2>Externe Dienste</h2><p>Die Karte von OpenStreetMap wird erst nach Auswahl von „Karte laden“ eingebettet. Links zu Google Maps und den Messenger-Diensten öffnen externe Angebote.</p><h2>Ihre Rechte</h2><p>Im Rahmen der gesetzlichen Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.</p></>;
 }

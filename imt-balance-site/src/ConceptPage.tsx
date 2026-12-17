@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { BookingForm } from './BookingForm';
@@ -221,13 +221,22 @@ const ConceptStyle = createGlobalStyle`
     .section-head > p { max-width: 52ch; color: var(--ivory-muted); font-size: 14px; }
 
     .services { background: linear-gradient(180deg, #0b0c0d, #160f0b 55%, #090a0b); }
-    .service-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 345px); gap: 16px; overflow-x: auto; padding: 4px 2px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .service-track::-webkit-scrollbar { display: none; }
+    #massagen .section-head h2 { line-height: 1.12; padding-block: .04em .14em; }
+    .service-viewport { overflow: clip; touch-action: pan-y pinch-zoom; }
+    .service-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 100%); padding-block: 10px 24px; }
+    .service-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .service-controls button { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--ink); color: var(--champagne); cursor: pointer; }
+    .service-controls button:disabled { opacity: .4; cursor: default; }
+    @media (max-width: 979px) {
+      .service-track { transform: translateX(calc(var(--slide-offset) + var(--drag-offset))); transition: transform 1.1s var(--ease-lux); }
+      .service-track[data-dragging="true"] { transition: none; user-select: none; }
+      .service-track .glass-card { margin-inline: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .service-track { transition: none; } }
     .glass-card {
       position: relative;
       min-height: 490px;
       overflow: hidden;
-      scroll-snap-align: center;
       isolation: isolate;
       border: 0;
       border-radius: 28px;
@@ -362,7 +371,6 @@ const ConceptStyle = createGlobalStyle`
     @media (min-width: 720px) {
       .hero { padding-inline: 8vw; }
       .section { padding: 120px 6vw; }
-      .service-track { grid-auto-columns: min(47vw, 410px); }
       .about-grid, .booking-grid, .contact-card { grid-template-columns: 1fr 1fr; align-items: center; }
       .ritual-grid { grid-template-columns: 1.1fr .9fr; }
       .ritual-visual { min-height: 410px; aspect-ratio: auto; }
@@ -389,7 +397,10 @@ const ConceptStyle = createGlobalStyle`
       h1 { max-width: 10ch; font-size: clamp(84px, 6.4vw, 122px); }
       .hero-lead { max-width: 31ch; font-size: 25px; }
       .hero-copy { max-width: 40ch; font-size: 17px; }
-      .service-track { grid-auto-flow: initial; grid-template-columns: repeat(4, minmax(0,1fr)); overflow: visible; }
+      .service-viewport { overflow: visible; touch-action: auto; }
+      .service-track { grid-auto-flow: initial; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+      .service-controls { display: none; }
+      .service-content { padding-inline: clamp(14px, 1.6vw, 26px); }
       .glass-card { min-height: 520px; }
       .about-grid { grid-template-columns: .82fr 1.18fr; gap: 7vw; }
       .faq-list { width: min(820px, 100%); margin: 0 auto; }
@@ -527,17 +538,86 @@ function Hero() {
   );
 }
 
+const lastService = serviceGroups.length - 1;
+
 function ServiceRail() {
+  const viewport = useRef<HTMLDivElement>(null);
+  const pointer = useRef<{ id: number; x: number } | null>(null);
+  const direction = useRef(1);
+  const [slide, setSlide] = useState(0);
+  const [drag, setDrag] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 979px)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setMobile(mobileQuery.matches);
+      setReducedMotion(motionQuery.matches);
+    };
+    update();
+    mobileQuery.addEventListener('change', update);
+    motionQuery.addEventListener('change', update);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(viewport.current!);
+    return () => {
+      mobileQuery.removeEventListener('change', update);
+      motionQuery.removeEventListener('change', update);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobile || reducedMotion || !visible || paused || drag !== null) return;
+    const timeout = window.setTimeout(() => {
+      if (slide === 0) direction.current = 1;
+      if (slide === lastService) direction.current = -1;
+      setSlide(slide + direction.current);
+    }, 6500);
+    return () => window.clearTimeout(timeout);
+  }, [mobile, reducedMotion, visible, paused, drag, slide]);
+
+  function beginDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!mobile || !event.isPrimary || event.button !== 0) return;
+    pointer.current = { id: event.pointerId, x: event.clientX };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDrag(0);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    if (pointer.current?.id !== event.pointerId) return;
+    const offset = event.clientX - pointer.current.x;
+    const atEdge = (slide === 0 && offset > 0) || (slide === lastService && offset < 0);
+    const width = event.currentTarget.clientWidth;
+    setDrag(atEdge ? offset * .2 : Math.max(-width, Math.min(width, offset)));
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    if (pointer.current?.id !== event.pointerId) return;
+    const offset = event.clientX - pointer.current.x;
+    pointer.current = null;
+    setDrag(null);
+    if (event.type === 'pointerup' && Math.abs(offset) >= 48) {
+      setSlide(Math.max(0, Math.min(lastService, slide + (offset < 0 ? 1 : -1))));
+    }
+  }
+
   return (
     <section className="section services" id="massagen">
       <div className="section-inner">
         <header className="section-head" data-reveal=""><h2 className="gold-text">Massagen &amp; Preise</h2></header>
-        <div className="service-track">
+        <div className="service-viewport" ref={viewport} onPointerDown={beginDrag}
+          onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+          <div className="service-track" id="service-slides" data-dragging={drag !== null}
+            style={{ '--slide-offset': `${slide * -100}%`, '--drag-offset': `${drag ?? 0}px` } as CSSProperties}>
           {serviceGroups.map((group, index) => (
-            <article key={group.title} className="glass-card" tabIndex={0} data-reveal="" data-active="false">
+            <article key={group.title} className="glass-card" inert={mobile && slide !== index} tabIndex={mobile ? undefined : 0} data-active="false">
               <div className="service-image" data-parallax="" data-parallax-speed=".03" style={{ '--slice-x': `${index * 100 / 3}%` } as CSSProperties} aria-hidden="true" />
               <div className="service-content">
-                <h3>{group.title}</h3>
+                <h3>{group.title.replace('körpermassagen', 'körper\u00admassagen')}</h3>
                 <dl className="service-prices">
                   {group.ids.map(id => {
                     const service = services[id];
@@ -547,6 +627,13 @@ function ServiceRail() {
               </div>
             </article>
           ))}
+          </div>
+        </div>
+        <div className="service-controls">
+          <button type="button" aria-label="Vorherige Karte" aria-controls="service-slides" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>‹</button>
+          <span aria-label={`Karte ${slide + 1} von ${serviceGroups.length}`}>{slide + 1} / {serviceGroups.length}</span>
+          <button type="button" aria-label="Nächste Karte" aria-controls="service-slides" disabled={slide === lastService} onClick={() => setSlide(slide + 1)}>›</button>
+          {!reducedMotion && <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Abspielen' : 'Pause'}</button>}
         </div>
         <p className="loyalty-note"><strong>Treuebonus</strong> · Jede 10. Massage ist gratis. Der Bonus gilt für alle Massagearten.</p>
       </div>
