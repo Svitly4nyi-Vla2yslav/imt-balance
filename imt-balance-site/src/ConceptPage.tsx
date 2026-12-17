@@ -223,7 +223,7 @@ const ConceptStyle = createGlobalStyle`
     .services { background: linear-gradient(180deg, #0b0c0d, #160f0b 55%, #090a0b); }
     #massagen .section-head h2 { line-height: 1.12; padding-block: .04em .14em; }
     .service-viewport { overflow: clip; touch-action: pan-y pinch-zoom; }
-    .service-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 100%); padding-block: 10px 24px; }
+    .service-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; padding-block: 10px 24px; }
     .service-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .service-controls button { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--ink); color: var(--champagne); cursor: pointer; }
     .service-controls button:disabled { opacity: .4; cursor: default; }
