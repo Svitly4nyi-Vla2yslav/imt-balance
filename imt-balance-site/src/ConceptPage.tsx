@@ -1,12 +1,17 @@
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
-const asset0 = new URL('../../design-draft/assets/hero-concept-v1.png', import.meta.url).href;
-const asset1 = new URL('../../design-draft/assets/hero-mobile-v1.png', import.meta.url).href;
+import { BookingForm } from './BookingForm';
+import { instagramProfile, whatsapp } from './bookingMessage';
+
+const studioImage = (name: string) => `${import.meta.env.BASE_URL}media/images/studio-${name}.webp`;
+
+const asset0 = studioImage('hero');
+const asset1 = studioImage('hero-mobile');
 const asset2 = new URL('../../design-draft/assets/lass-den-alltag-einfach-ziehen.mp3', import.meta.url).href;
 const asset3 = new URL('../../design-draft/assets/services-panorama-v1.png', import.meta.url).href;
-const asset4 = new URL('../../design-draft/assets/studio-angle-v1.png', import.meta.url).href;
-const asset5 = new URL('../../design-draft/assets/treatment-client-v1.png', import.meta.url).href;
+const asset4 = studioImage('room');
+const asset5 = studioImage('table');
 
 const ConceptStyle = createGlobalStyle`
 :root {
@@ -311,16 +316,16 @@ const ConceptStyle = createGlobalStyle`
     .consent { display: flex; gap: 10px; color: var(--ivory-muted); font-size: 11px; }
     .consent input { accent-color: var(--gold); }
     .submit { width: 100%; border: 0; cursor: pointer; }
-    .success { min-height: 400px; display: none; place-items: center; text-align: center; }
-    .success[data-visible="true"] { display: grid; }
-    .success-symbol { width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 20px; border: 1px solid var(--gold); border-radius: 50%; color: var(--champagne); box-shadow: 0 0 36px rgba(217,170,85,.24); font-size: 28px; }
-
+    .form-grid p { margin: 0; color: var(--ivory-muted); font-size: 13px; }
+    .facade-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .facade-gallery figure { margin: 0; overflow: hidden; border-radius: 18px; }
+    .facade-gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .entrance-details p { margin: 6px 0 14px; color: var(--ivory-muted); font-size: 14px; }
     .contact-card { display: grid; gap: 16px; }
     .map { min-height: 320px; position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(235,187,94,.35); background: #d9d1c1; color: #2c231a; box-shadow: inset 0 1px rgba(255,255,255,.35), 0 20px 60px rgba(0,0,0,.25); }
     .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: sepia(.18) saturate(.78) contrast(.96); }
-    .map-badge { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; padding: 12px 14px; border: 1px solid rgba(255,224,164,.48); border-radius: 16px; background: rgba(11,10,9,.86); color: var(--ivory); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.34); pointer-events: none; }
-    .map-badge b { display: block; font-size: 13px; }
-    .map-badge small { color: var(--ivory-muted); }
+    .map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .map-toggle { position: absolute; bottom: 14px; left: 14px; cursor: pointer; }
     .contact-details { display: grid; gap: 10px; }
     .contact-details a { min-height: 60px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(235,187,94,.2); border-radius: 18px; text-decoration: none; background: rgba(255,255,255,.03); }
     .contact-details small { color: var(--ivory-muted); }
@@ -389,7 +394,7 @@ const ConceptStyle = createGlobalStyle`
       .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 28px; }
       .booking-card, .contact-card { min-height: 560px; height: 100%; }
       .contact-card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 14px; padding: 22px; border: 1px solid rgba(235,187,94,.27); border-radius: 28px; background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); backdrop-filter: blur(18px); box-shadow: inset 0 1px rgba(255,255,255,.12), 0 24px 70px rgba(0,0,0,.3); }
-      .contact-card .map { min-height: 0; height: 100%; border-radius: 20px; box-shadow: inset 0 1px rgba(255,255,255,.35); }
+      .contact-card .map { min-height: 320px; height: 100%; border-radius: 20px; box-shadow: inset 0 1px rgba(255,255,255,.35); }
       .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contact-details a { min-height: 84px; }
       .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
@@ -541,7 +546,7 @@ function AboutTherapist() {
   return (
     <section className="section about" id="ueber">
       <div className="section-inner about-grid">
-        <figure className="portrait-card" data-reveal="left"><img src="/media/images/therapist.webp" alt="Inhaberin von IMT Balance vollständig im Bild"/><figcaption className="portrait-caption"><strong>Persönlich für dich da.</strong><span>IMT Balance</span></figcaption></figure>
+        <figure className="portrait-card" data-reveal="left"><img src={studioImage('portrait')} alt="Inhaberin von IMT Balance an der Massageliege" loading="lazy" decoding="async"/><figcaption className="portrait-caption"><strong>Persönlich für dich da.</strong><span>IMT Balance</span></figcaption></figure>
         <div className="about-copy" data-reveal="right"><p className="section-kicker">Über mich</p><h2 className="gold-text">Persönliche Massage&shy;begleitung in Hildesheim</h2><p>Jede Massage beginnt mit einem kurzen Gespräch. So entsteht eine Anwendung, die sich an deinen Wünschen, deiner bevorzugten Intensität und deinem persönlichen Wohlbefinden orientiert.</p><div className="credentials"><div className="credential"><i>✦</i><span><b>Persönlicher Ansatz</b><small>Zeit für ein ruhiges Vorgespräch</small></span><em>01</em></div><div className="credential"><i>◇</i><span><b>Ausbildungen</b><small>Platzhalter — später ergänzen</small></span><em>02</em></div><div className="credential"><i>✧</i><span><b>Zertifikate</b><small>Platzhalter — später ergänzen</small></span><em>03</em></div></div><a className="button-secondary" href="#termin">Kennenlernen &amp; anfragen</a></div>
       </div>
     </section>
@@ -551,7 +556,7 @@ function AboutTherapist() {
 function AppointmentRitual() {
   return (
     <section className="section ritual">
-      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Dein Termin</p><h2 className="gold-text">So beginnt deine Auszeit.</h2></header><div className="ritual-grid"><div className="ritual-visual" data-reveal="left"><img src={asset5} alt="Entspannte erwachsene Kundin liegt vollständig bedeckt auf der Massageliege im vorbereiteten Praxisraum"/><p className="ritual-note">Eine ruhige, vorbereitete Atmosphäre — die Anwendung und Intensität werden vorher gemeinsam abgestimmt.</p></div><div className="steps"><article className="step" data-reveal="right"><strong><span>01</span>Ankommen</strong><p>Ein ruhiger Moment, um Wünsche und Intensität zu besprechen.</p></article><article className="step" data-reveal="right"><strong><span>02</span>Abstimmen</strong><p>Wir wählen gemeinsam eine passende Anwendung und Dauer.</p></article><article className="step" data-reveal="right"><strong><span>03</span>Loslassen</strong><p>Warme Atmosphäre, sanfte Übergänge und Zeit nur für dich.</p></article></div></div></div>
+      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Dein Termin</p><h2 className="gold-text">So beginnt deine Auszeit.</h2></header><div className="ritual-grid"><div className="ritual-visual" data-reveal="left"><img src={asset5} alt="Vorbereitete Massageliege mit Handtüchern und warmem Licht" loading="lazy" decoding="async"/><p className="ritual-note">Eine ruhige, vorbereitete Atmosphäre — die Anwendung und Intensität werden vorher gemeinsam abgestimmt.</p></div><div className="steps"><article className="step" data-reveal="right"><strong><span>01</span>Ankommen</strong><p>Ein ruhiger Moment, um Wünsche und Intensität zu besprechen.</p></article><article className="step" data-reveal="right"><strong><span>02</span>Abstimmen</strong><p>Wir wählen gemeinsam eine passende Anwendung und Dauer.</p></article><article className="step" data-reveal="right"><strong><span>03</span>Loslassen</strong><p>Warme Atmosphäre, sanfte Übergänge und Zeit nur für dich.</p></article></div></div></div>
     </section>
   );
 }
@@ -559,7 +564,19 @@ function AppointmentRitual() {
 function AtmosphereGallery() {
   return (
     <section className="section gallery" id="atmosphaere">
-      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Ein Ort zum Ankommen</p><h2 className="gold-text">Massagestudio in Hildesheim</h2><p>Warme Materialien, gedämpftes Licht und bewusst ausgewählte Details.</p></header><div className="gallery-grid"><figure data-reveal="left"><img data-parallax="" data-parallax-speed=".018" src={asset4} alt="Vollständiger Praxisraum aus dem Blickwinkel der Eingangstür"/><figcaption>Der Praxisraum</figcaption></figure><figure data-reveal=""><img data-parallax="" data-parallax-speed=".02" src={asset5} alt="Vorbereitete Massage mit entspannter, bedeckter Kundin"/><figcaption>Bereit zum Entspannen</figcaption></figure><figure data-reveal="right"><img data-parallax="" data-parallax-speed=".018" src="/media/images/room-background.webp" alt="Regal mit Handtüchern, Pflanzen und warmem Licht"/><figcaption>Warme Details</figcaption></figure></div></div>
+      <div className="section-inner">
+        <header className="section-head" data-reveal=""><p className="section-kicker">Ein Ort zum Ankommen</p><h2 className="gold-text">Massagestudio in Hildesheim</h2><p>Warme Materialien, gedämpftes Licht und bewusst ausgewählte Details.</p></header>
+        <div className="gallery-grid">
+          <figure data-reveal="left"><img data-parallax="" data-parallax-speed=".018" src={asset4} alt="Massageraum mit Liege, Sessel und blauem Licht" loading="lazy" decoding="async" /><figcaption>Der Praxisraum</figcaption></figure>
+          <figure data-reveal=""><img data-parallax="" data-parallax-speed=".02" src={asset5} alt="Vorbereitete Massageliege mit Handtüchern" loading="lazy" decoding="async" /><figcaption>Bereit zum Entspannen</figcaption></figure>
+          <figure data-reveal="right"><img data-parallax="" data-parallax-speed=".018" src={studioImage('details')} alt="Regal mit Handtüchern, Pflanzen und warmem Licht" loading="lazy" decoding="async" /><figcaption>Warme Details</figcaption></figure>
+        </div>
+        <div className="facade-gallery" data-reveal="">
+          <figure><img src={studioImage('street')} alt="Straßenansicht am Schaufenster von IMT Balance" loading="lazy" decoding="async" /></figure>
+          <figure><img src={studioImage('front')} alt="Schaufenster von IMT Balance an der Heinrichstraße" loading="lazy" decoding="async" /></figure>
+          <figure><img src={studioImage('sign')} alt="Goldener IMT-Balance-Schriftzug im Schaufenster" loading="lazy" decoding="async" /></figure>
+        </div>
+      </div>
     </section>
   );
 }
@@ -578,16 +595,42 @@ function FaqAccordion() {
 }
 
 function BookingSection() {
+  const [mapVisible, setMapVisible] = useState(false);
   return (
     <section className="section booking" id="termin">
-      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Unverbindliche Anfrage</p><h2 className="gold-text">Dein Wunschtermin.</h2><p>Wähle Datum und Zeitfenster. Die endgültige Bestätigung erfolgt persönlich.</p></header><div className="booking-grid"><div className="booking-card" data-reveal="left"><form id="booking-form"><div className="form-grid"><div className="field field-wide"><label htmlFor="service">Massage</label><select id="service" required><option value="">Bitte auswählen</option><option>Klassische Massage</option><option>Sportmassage</option><option>Chiromassage</option><option>Intensive Massage</option></select></div><div className="field"><label htmlFor="date">Wunschdatum</label><input id="date" type="date" required/></div><div className="field"><label htmlFor="time">Zeitfenster</label><select id="time" required><option value="">Bitte wählen</option><option>10–13 Uhr</option><option>13–16 Uhr</option><option>16–19 Uhr</option><option>Flexibel</option></select></div><div className="field"><label htmlFor="name">Name</label><input id="name" autoComplete="name" required/></div><div className="field"><label htmlFor="phone">Mobilnummer</label><input id="phone" type="tel" autoComplete="tel" required/></div><div className="field field-wide"><label htmlFor="message">Nachricht · optional</label><textarea id="message"></textarea></div><label className="consent"><input type="checkbox" required/><span>Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.</span></label><button className="button-primary submit" type="submit">Anfrage senden <span>↗</span></button></div></form><div className="success" id="success" data-visible="false"><div><span className="success-symbol">✓</span><h3>Vielen Dank.</h3><p>Dies ist eine Demo. Es wurde keine Anfrage übermittelt.</p></div></div></div><div className="contact-card" data-reveal="right"><div className="map"><iframe title="Karte: Beispielstandort nahe Hildesheim Hauptbahnhof" src="https://www.openstreetmap.org/export/embed.html?bbox=9.9462%2C52.1566%2C9.9622%2C52.1650&amp;layer=mapnik&amp;marker=52.16072%2C9.9542" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe><div className="map-badge"><b>Beispielstandort · Nähe Hildesheim Hbf</b><small>Die genaue Praxisadresse wird später ergänzt.</small></div></div><div className="contact-details"><a href="tel:+491753591969"><span><b>0175 3591969</b><br/><small>Telefon &amp; SMS</small></span><span>↗</span></a><a href="https://www.openstreetmap.org/?mlat=52.16072&amp;mlon=9.9542#map=17/52.16072/9.9542" target="_blank" rel="noreferrer"><span><b>Auf Karte öffnen</b><br/><small>Hildesheim Hauptbahnhof · Beispielpunkt</small></span><span>↗</span></a></div></div></div></div>
+      <div className="section-inner">
+        <header className="section-head" data-reveal="">
+          <p className="section-kicker">Unverbindliche Anfrage</p><h2 className="gold-text">Dein Wunschtermin.</h2>
+          <p>Wähle Datum, Zeitfenster und Kontaktweg. Das Studio bestätigt deinen Termin persönlich.</p>
+        </header>
+        <div className="booking-grid">
+          <div className="booking-card" data-reveal="left"><BookingForm /></div>
+          <div className="contact-card" data-reveal="right">
+            <div className="map">
+              {mapVisible
+                ? <iframe title="OpenStreetMap: Eingang an der Heinrichstraße" src="https://www.openstreetmap.org/export/embed.html?bbox=9.955770%2C52.161845%2C9.958770%2C52.163445&amp;layer=mapnik&amp;marker=52.162645%2C9.957270" />
+                : <><img src={studioImage('front')} alt="IMT Balance von der Heinrichstraße aus gesehen" loading="lazy" decoding="async" /><button className="button-primary map-toggle" onClick={() => setMapVisible(true)} type="button">Karte laden</button></>}
+            </div>
+            <div className="entrance-details">
+              <strong>Heinrichstraße 26, 31137 Hildesheim</strong>
+              <p>Der Eingang liegt direkt an der Heinrichstraße auf der Straßenseite. Orientiere dich am Schaufenster mit dem goldenen IMT-Balance-Schriftzug.</p>
+              <div className="contact-details">
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=52.162645%2C9.95727&amp;travelmode=walking" target="_blank" rel="noreferrer">Fußweg zum Eingang ↗</a>
+                <a href="https://maps.app.goo.gl/YARCU6H6Zx7amFeE9" target="_blank" rel="noreferrer">Eingang in Street View ↗</a>
+                <a href="https://maps.app.goo.gl/z3KP3i9Vg2FQBB1X9" target="_blank" rel="noreferrer">Eingang auf Google Maps ↗</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp · 0175 3591969 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
 function Footer() {
   return (
-    <footer><div className="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Designkonzept — Inhalte und rechtliche Angaben sind Platzhalter.</div><nav className="footer-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="#cookie-settings" data-cookie-open="">Cookie-Einstellungen</a></nav></div></footer>
+    <footer><div className="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Massage · Entspannung · Wohlbefinden</div><nav className="footer-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href={instagramProfile} target="_blank" rel="noreferrer">Instagram ↗</a><a href="#cookie-settings" data-cookie-open="">Cookie-Einstellungen</a></nav></div></footer>
   );
 }
 
@@ -722,15 +765,6 @@ function useConceptInteractions() {
         item.querySelector('.faq-question')?.setAttribute('aria-expanded', String(open));
       });
     }, { signal }));
-    const form = document.querySelector<HTMLFormElement>('#booking-form')!;
-    const success = document.querySelector<HTMLElement>('#success')!;
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      form.reset();
-      form.style.display = 'none';
-      success.dataset.visible = 'true';
-    }, { signal });
     const cookie = document.querySelector<HTMLElement>('.cookie')!;
     try { if (localStorage.getItem('imt-cookie-choice')) cookie.dataset.hidden = 'true'; } catch { /* Storage may be unavailable. */ }
     document.querySelectorAll<HTMLElement>('[data-cookie]').forEach(button => button.addEventListener('click', () => {
