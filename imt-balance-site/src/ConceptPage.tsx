@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { BookingForm } from './BookingForm';
-import { instagramProfile, whatsapp } from './bookingMessage';
+import { instagramProfile, serviceGroups, services, whatsapp } from './bookingMessage';
 
 const studioImage = (name: string) => `${import.meta.env.BASE_URL}media/images/studio-${name}.webp`;
 
@@ -70,14 +70,16 @@ const ConceptStyle = createGlobalStyle`
       position: fixed;
       inset: 0 0 auto;
       z-index: 100;
-      height: calc(72px + env(safe-area-inset-top, 0px));
-      padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+      height: calc(104px + env(safe-area-inset-top, 0px));
+      padding: calc(32px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: linear-gradient(180deg, rgba(6,7,8,.95), rgba(6,7,8,.72), transparent);
       transition: background .3s ease;
     }
+    .offer-bar { position: absolute; inset: env(safe-area-inset-top, 0px) 0 auto; height: 32px; display: grid; place-items: center; background: var(--champagne); color: #20170d; font-size: 13px; font-weight: 700; }
+    #massagen, #ueber, #atmosphaere, #faq, #termin { scroll-margin-top: calc(118px + env(safe-area-inset-top, 0px)); }
     .header[data-scrolled="true"] { background: rgba(8,9,10,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 2; min-width: 0; }
     .brand-mark {
@@ -137,7 +139,7 @@ const ConceptStyle = createGlobalStyle`
       z-index: 99;
       display: grid;
       grid-template-rows: 1fr auto;
-      padding: calc(92px + env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
+      padding: calc(116px + env(safe-area-inset-top, 0px)) 24px max(26px, env(safe-area-inset-bottom));
       background:
         radial-gradient(circle at 80% 18%, rgba(191, 126, 37, .22), transparent 22rem),
         linear-gradient(150deg, rgba(9,10,11,.99), rgba(26,17,12,.98));
@@ -242,13 +244,13 @@ const ConceptStyle = createGlobalStyle`
     .glass-card:is(:hover, :focus-visible, [data-active="true"]) .service-image { transform: scale(1.105); opacity: .82; filter: saturate(.88) contrast(1.07) brightness(.86); }
     .glass-card::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgba(8,8,7,.04), rgba(8,8,7,.23) 34%, rgba(8,8,7,.95) 72%, rgba(5,5,5,.99)); pointer-events: none; }
     .service-content { position: absolute; z-index: 2; inset: auto 0 0; padding: 26px; }
-    .service-index { position: absolute; z-index: 2; right: 18px; top: 14px; font: italic 500 48px/1 var(--serif); color: rgba(255,232,185,.48); text-shadow: 0 0 18px rgba(255,205,113,.25); }
     .service-content h3 { margin-bottom: 8px; font: 500 30px/1 var(--serif); }
-    .service-content > p { color: var(--ivory-muted); font-size: 13px; }
-    .facts { margin: 18px 0 0; display: grid; gap: 10px; }
-    .facts div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(230,189,111,.2); }
-    .facts dt { color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
-    .facts dd { margin: 0; font-size: 12px; }
+    .service-content:has(.service-prices) { background: linear-gradient(transparent, rgba(5,5,5,.9) 22%); padding-top: 40px; }
+    .service-prices { margin: 14px 0 0; }
+    .service-prices > div { padding: 8px 0; border-top: 1px solid rgba(230,189,111,.25); }
+    .service-prices dt { font-size: 14px; }
+    .service-prices dd { margin: 3px 0 0; color: var(--champagne); font-size: 13px; }
+    .loyalty-note { text-align: center; color: var(--champagne); }
 
     .about { background: #090a0b; }
     .about-grid { display: grid; gap: 28px; }
@@ -371,7 +373,7 @@ const ConceptStyle = createGlobalStyle`
     }
 
     @media (min-width: 980px) {
-      .header { height: calc(86px + env(safe-area-inset-top, 0px)); padding-inline: 5vw; }
+      .header { height: calc(118px + env(safe-area-inset-top, 0px)); padding-inline: 5vw; }
       .brand-mark { --brand-size: 58px; }
       .menu-button { display: none; }
       .desktop-nav { display: flex !important; align-items: center; gap: clamp(20px, 2.8vw, 46px); }
@@ -403,11 +405,10 @@ const ConceptStyle = createGlobalStyle`
 
     /* Intrinsic sizing fixes: grid tracks must be able to shrink below long German words and native form controls. */
     .about-grid, .booking-grid, .contact-card, .ritual-grid, .form-grid, .credentials, .steps, .faq-list, .footer-inner { min-width: 0; }
-    .about-grid > *, .booking-grid > *, .contact-card > *, .ritual-grid > *, .form-grid > *, .credential > *, .gallery-grid > *, .faq-question > *, .facts div > * { min-width: 0; }
+    .about-grid > *, .booking-grid > *, .contact-card > *, .ritual-grid > *, .form-grid > *, .credential > *, .gallery-grid > *, .faq-question > * { min-width: 0; }
     .about-grid, .booking-grid, .contact-card, .ritual-grid, .form-grid, .credentials, .steps, .faq-list, .footer-inner { grid-template-columns: minmax(0,1fr); }
     .credential { grid-template-columns: 42px minmax(0,1fr) auto; }
     .faq-question { grid-template-columns: minmax(0,1fr) 36px; }
-    .facts div { grid-template-columns: minmax(0,90px) minmax(0,1fr); }
     h1, h2, h3, .credential span, .contact-details a span, .faq-question span:first-child { overflow-wrap: break-word; overflow-wrap: anywhere; word-break: normal; }
     h2 { -webkit-hyphens: auto; hyphens: auto; }
     .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
@@ -449,6 +450,7 @@ const ConceptStyle = createGlobalStyle`
 function Header() {
   return (
     <header className="header">
+    <a className="offer-bar" href="#termin">15 % Rabatt auf die erste Massage</a>
     <a className="brand" href="#top" aria-label="IMT Balance Startseite">
       <span className="brand-mark"><img src="/media/images/brand-seal.svg" alt="" /></span>
       <span className="brand-copy">IMT BALANCE<small>MASSAGE · HILDESHEIM</small></span>
@@ -529,13 +531,24 @@ function ServiceRail() {
   return (
     <section className="section services" id="massagen">
       <div className="section-inner">
-        <header className="section-head" data-reveal=""><p className="section-kicker">Individuell abgestimmt</p><h2 className="gold-text">Massagen in Hildesheim</h2><p>Vier Anwendungen, ein Ziel: eine bewusste Pause, die zu dir und deinem aktuellen Bedürfnis passt.</p></header>
+        <header className="section-head" data-reveal=""><h2 className="gold-text">Massagen &amp; Preise</h2></header>
         <div className="service-track">
-          <article className="glass-card" tabIndex={0} data-reveal="left" data-active="false"><span className="service-index">01</span><div className="service-image" data-parallax="" data-parallax-speed=".035" style={{ '--slice-x': '0%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Klassische Massage</h3><p>Fließende, ruhige Griffe für eine wohltuende Auszeit.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Entspannung &amp; Alltagspause</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
-          <article className="glass-card" tabIndex={0} data-reveal="" data-active="false"><span className="service-index">02</span><div className="service-image" data-parallax="" data-parallax-speed=".03" style={{ '--slice-x': '33.333%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Sportmassage</h3><p>Eine gezieltere Anwendung mit gemeinsam abgestimmter Intensität.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Aktive Menschen</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
-          <article className="glass-card" tabIndex={0} data-reveal="" data-active="false"><span className="service-index">03</span><div className="service-image" data-parallax="" data-parallax-speed=".03" style={{ '--slice-x': '66.667%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Chiromassage</h3><p>Sanfte manuelle Griffe, persönlich auf dich abgestimmt.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Ruhige Anwendungen</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
-          <article className="glass-card" tabIndex={0} data-reveal="right" data-active="false"><span className="service-index">04</span><div className="service-image" data-parallax="" data-parallax-speed=".035" style={{ '--slice-x': '100%' } as CSSProperties} aria-hidden="true"></div><div className="service-content"><h3>Intensive Massage</h3><p>Für ausgewählte Bereiche und nach persönlicher Beratung.</p><dl className="facts"><div><dt>Geeignet</dt><dd>Nach Vorgespräch</dd></div><div><dt>Dauer</dt><dd>Nach Absprache</dd></div><div><dt>Preis</dt><dd>ca. 50–70 €</dd></div></dl></div></article>
+          {serviceGroups.map((group, index) => (
+            <article key={group.title} className="glass-card" tabIndex={0} data-reveal="" data-active="false">
+              <div className="service-image" data-parallax="" data-parallax-speed=".03" style={{ '--slice-x': `${index * 100 / 3}%` } as CSSProperties} aria-hidden="true" />
+              <div className="service-content">
+                <h3>{group.title}</h3>
+                <dl className="service-prices">
+                  {group.ids.map(id => {
+                    const service = services[id];
+                    return <div key={id}><dt>{service.de}</dt><dd>{service.minutes} Min. · {service.price} €</dd></div>;
+                  })}
+                </dl>
+              </div>
+            </article>
+          ))}
         </div>
+        <p className="loyalty-note"><strong>Treuebonus</strong> · Jede 10. Massage ist gratis. Der Bonus gilt für alle Massagearten.</p>
       </div>
       <SectionWave id="services" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" />
     </section>
@@ -657,7 +670,7 @@ function useConceptInteractions() {
     };
     setMenu(false);
     menuButton.addEventListener('click', () => setMenu(body.dataset.menuOpen !== 'true'), { signal });
-    document.querySelectorAll('.menu-nav a').forEach(link => link.addEventListener('click', () => setMenu(false), { signal }));
+    document.querySelectorAll('.menu-nav a, .offer-bar').forEach(link => link.addEventListener('click', () => setMenu(false), { signal }));
     document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); }, { signal });
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { buildBookingMessage, detectLanguage, instagramDirect, instagramProfile, languages, services, whatsapp } from './bookingMessage';
+import { buildBookingMessage, detectLanguage, instagramDirect, instagramProfile, languages, serviceGroups, services, whatsapp } from './bookingMessage';
 
 export function BookingForm() {
   const [selection, setSelection] = useState<keyof typeof languages | 'auto'>('auto');
@@ -39,7 +39,12 @@ export function BookingForm() {
           <label htmlFor="service">Massage</label>
           <select id="service" name="service" required defaultValue="">
             <option value="">Bitte auswählen</option>
-            {Object.entries(services).map(([id, names]) => <option key={id} value={id}>{names.de}</option>)}
+            {serviceGroups.map(group => <optgroup key={group.title} label={group.title}>
+              {group.ids.map(id => {
+                const service = services[id];
+                return <option key={id} value={id}>{service.de} · {service.minutes} Min. · {service.price} €</option>;
+              })}
+            </optgroup>)}
           </select>
         </div>
         <div className="field"><label htmlFor="date">Wunschdatum</label><input id="date" name="date" type="date" required /></div>
