@@ -11,9 +11,7 @@ export function BookingForm() {
   const [channel, setChannel] = useState<'whatsapp' | 'instagram'>('whatsapp');
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState('');
-  const browserLanguage = typeof navigator === 'undefined' ? 'de' : navigator.language.split('-')[0];
-  const fallback = browserLanguage === 'uk' || browserLanguage === 'ru' ? browserLanguage : 'de';
-  const language = selection === 'auto' ? detectLanguage(message) ?? fallback : selection;
+  const language = selection === 'auto' ? detectLanguage(message) ?? 'de' : selection;
 
   async function copyDraft(text: string) {
     try {
