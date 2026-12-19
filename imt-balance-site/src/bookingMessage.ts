@@ -1,3 +1,6 @@
+import de from './locales/de.ts';
+import ru from './locales/ru.ts';
+
 export const whatsapp = 'https://wa.me/491753591969';
 export const instagramDirect = 'https://ig.me/m/imt.balanse';
 export const instagramProfile = 'https://www.instagram.com/imt.balanse/';
@@ -5,30 +8,30 @@ export const instagramProfile = 'https://www.instagram.com/imt.balanse/';
 export const languages = { de: 'Deutsch', uk: 'Українська', ru: 'Русский' };
 
 const copy = {
-  de: ['Hallo Irina! Ich möchte einen Massagetermin anfragen.', 'Name', 'Mobilnummer', 'Massage', 'Wunschdatum', 'Zeitfenster', 'Nachricht', 'Sprache', 'Flexibel'],
+  de: [de.booking_intro, de.booking_name, de.booking_phone, de.booking_service, de.booking_date, de.booking_time, de.booking_note, de.booking_reply_language, de.booking_flexible],
   uk: ['Вітаю, Ірино! Хочу записатися на масаж.', 'Ім’я', 'Мобільний номер', 'Масаж', 'Бажана дата', 'Бажаний час', 'Повідомлення', 'Мова', 'Будь-який час'],
-  ru: ['Здравствуйте, Ирина! Хочу записаться на массаж.', 'Имя', 'Мобильный номер', 'Массаж', 'Желаемая дата', 'Желаемое время', 'Сообщение', 'Язык', 'Любое время'],
+  ru: [ru.booking_intro, ru.booking_name, ru.booking_phone, ru.booking_service, ru.booking_date, ru.booking_time, ru.booking_note, ru.booking_reply_language, ru.booking_flexible],
 } as const;
 
 export const services = {
-  classic: { de: 'Klassische Massage', uk: 'Класичний масаж', ru: 'Классический массаж', minutes: 60, price: 70 },
-  sport: { de: 'Sportmassage', uk: 'Спортивний масаж', ru: 'Спортивный массаж', minutes: 60, price: 70 },
-  cellulite: { de: 'Anticellulite-Massage', uk: 'Антицелюлітний масаж', ru: 'Антицеллюлитный массаж', minutes: 60, price: 70 },
-  hiro: { de: 'Hiro-Massage', uk: 'Хіромасаж', ru: 'Хиромассаж', minutes: 60, price: 70 },
-  cupping: { de: 'Schröpfmassage', uk: 'Баночний масаж', ru: 'Баночный массаж', minutes: 60, price: 70 },
-  ear: { de: 'Ohrkerzenbehandlung mit Ohrmassage', uk: 'Вушні свічки та масаж вух', ru: 'Ушные свечи и массаж ушей', minutes: 50, price: 60 },
-  back: { de: 'Rückenmassage', uk: 'Масаж спини', ru: 'Массаж спины', minutes: 30, price: 40 },
-  leg: { de: 'Beinmassage', uk: 'Масаж ніг', ru: 'Массаж ног', minutes: 30, price: 40 },
-  head: { de: 'Kopf- und Nackenmassage', uk: 'Масаж голови та шиї', ru: 'Массаж головы и шеи', minutes: 30, price: 40 },
-  child: { de: 'Entspannende Kindermassage', uk: 'Розслаблювальний дитячий масаж', ru: 'Расслабляющий детский массаж', minutes: 30, price: 20 },
+  classic: { de: de.service_classic, uk: 'Класичний масаж', ru: ru.service_classic, minutes: 60, price: 70 },
+  sport: { de: de.service_sport, uk: 'Спортивний масаж', ru: ru.service_sport, minutes: 60, price: 70 },
+  cellulite: { de: de.service_cellulite, uk: 'Антицелюлітний масаж', ru: ru.service_cellulite, minutes: 60, price: 70 },
+  hiro: { de: de.service_hiro, uk: 'Хіромасаж', ru: ru.service_hiro, minutes: 60, price: 70 },
+  cupping: { de: de.service_cupping, uk: 'Баночний масаж', ru: ru.service_cupping, minutes: 60, price: 70 },
+  ear: { de: de.service_ear, uk: 'Вушні свічки та масаж вух', ru: ru.service_ear, minutes: 50, price: 60 },
+  back: { de: de.service_back, uk: 'Масаж спини', ru: ru.service_back, minutes: 30, price: 40 },
+  leg: { de: de.service_leg, uk: 'Масаж ніг', ru: ru.service_leg, minutes: 30, price: 40 },
+  head: { de: de.service_head, uk: 'Масаж голови та шиї', ru: ru.service_head, minutes: 30, price: 40 },
+  child: { de: de.service_child, uk: 'Розслаблювальний дитячий масаж', ru: ru.service_child, minutes: 30, price: 20 },
 };
 
 export const serviceGroups = [
-  { title: 'Ganzkörpermassagen', ids: ['classic', 'sport', 'cellulite', 'hiro', 'cupping'] },
-  { title: 'Ohrkerze & Ohrmassage', ids: ['ear'] },
-  { title: 'Teilkörpermassagen', ids: ['back', 'leg', 'head'] },
-  { title: 'Kindermassage', ids: ['child'] },
-] as const satisfies readonly { title: string; ids: readonly (keyof typeof services)[] }[];
+  { titleKey: 'group_full_body', ids: ['classic', 'sport', 'cellulite', 'hiro', 'cupping'] },
+  { titleKey: 'group_ear', ids: ['ear'] },
+  { titleKey: 'group_partial', ids: ['back', 'leg', 'head'] },
+  { titleKey: 'group_child', ids: ['child'] },
+] as const satisfies readonly { titleKey: string; ids: readonly (keyof typeof services)[] }[];
 
 export function detectLanguage(message: string): keyof typeof languages | undefined {
   const words = message.toLowerCase().match(/\p{L}+/gu) ?? [];
@@ -53,4 +56,8 @@ export function buildBookingMessage(data: FormData, language: keyof typeof langu
     `${service}: ${massage}`, `${date}: ${dateLabel}`,
     `${time}: ${schedule === 'flexible' ? flexible : language === 'de' ? schedule : schedule.replace(/ Uhr$/, '')}`, `${replyLanguage}: ${languages[language]}`,
   ].join('\n');
+}
+
+export function buildSmsLink(message: string, isIOS: boolean) {
+  return `sms:+491753591969${isIOS ? '&' : '?'}body=${encodeURIComponent(message)}`;
 }

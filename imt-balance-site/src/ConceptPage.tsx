@@ -1,3 +1,5 @@
+import { localizedHref, t } from './locales';
+import { LanguageSwitch } from './LanguageSwitch';
 import { DeveloperCredit } from './DeveloperCredit';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { createGlobalStyle } from 'styled-components';
@@ -413,6 +415,7 @@ const ConceptStyle = createGlobalStyle`
       .contact-details a { min-height: 84px; }
       .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
     }
+    html[lang="ru"] .desktop-nav { gap: clamp(12px, 1.5vw, 24px); }
     .desktop-nav { display: none; }
 
     /* Intrinsic sizing fixes: grid tracks must be able to shrink below long German words and native form controls. */
@@ -462,16 +465,17 @@ const ConceptStyle = createGlobalStyle`
 function Header() {
   return (
     <header className="header">
-    <a className="offer-bar" href="#termin">15 % Rabatt auf die erste Massage</a>
-    <a className="brand" href="#top" aria-label="IMT Balance Startseite">
+    <a className="offer-bar" href="#termin">{t('first_massage_discount')}</a>
+    <a className="brand" href="#top" aria-label={t('imt_balance_startseite')}>
       <span className="brand-mark"><img src="/media/images/brand-seal.svg" alt="" /></span>
-      <span className="brand-copy">IMT BALANCE<small>MASSAGE · HILDESHEIM</small></span>
+      <span className="brand-copy">IMT BALANCE<small>{t('massage_hildesheim')}</small></span>
     </a>
     <div className="header-actions">
-      <nav className="desktop-nav" aria-label="Hauptnavigation">
-        <a href="#massagen">Massagen</a><a href="#ueber">Über mich</a><a href="#atmosphaere">Atmosphäre</a><a href="#faq">FAQ</a><a className="button-secondary" href="#termin">Termin anfragen</a>
+      <LanguageSwitch />
+      <nav className="desktop-nav" aria-label={t('hauptnavigation')}>
+        <a href="#massagen">{t('massagen')}</a><a href="#ueber">{t('uber_mich')}</a><a href="#atmosphaere">{t('atmosphare')}</a><a href="#faq">FAQ</a><a className="button-secondary" href="#termin">{t('termin_anfragen')}</a>
       </nav>
-      <button className="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <button className="menu-button" type="button" aria-label={t('menu_offnen')} aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
     <SectionWave id="header" d="M0 45 H1440" header />
   </header>
@@ -481,14 +485,14 @@ function Header() {
 function FullscreenMenu() {
   return (
     <div className="menu-overlay" id="menu" aria-hidden="true" inert>
-    <nav className="menu-nav" aria-label="Mobile Navigation">
-      <a href="#massagen"><span>01</span>Massagen</a>
-      <a href="#ueber"><span>02</span>Über mich</a>
-      <a href="#atmosphaere"><span>03</span>Atmosphäre</a>
+    <nav className="menu-nav" aria-label={t('mobile_navigation')}>
+      <a href="#massagen"><span>01</span>{t('massagen')}</a>
+      <a href="#ueber"><span>02</span>{t('uber_mich')}</a>
+      <a href="#atmosphaere"><span>03</span>{t('atmosphare')}</a>
       <a href="#faq"><span>04</span>FAQ</a>
-      <a href="#termin"><span>05</span>Termin</a>
+      <a href="#termin"><span>05</span>{t('termin')}</a>
     </nav>
-    <div className="menu-meta"><span>Hildesheim</span><span>Mo–So · 10–21 Uhr</span></div>
+    <div className="menu-meta"><span>{t('hildesheim')}</span><span>{t('moso_1021_uhr')}</span></div>
   </div>
   );
 }
@@ -526,13 +530,13 @@ function SectionWave({ id, d, header = false }: { id: string; d: string; header?
 function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-photo" data-parallax="" data-parallax-speed=".018"><picture><source media="(max-width: 720px)" srcSet={asset1}/><img src={asset0} alt="Therapeutin vollständig sichtbar an einer vorbereiteten Massageliege in einem warm beleuchteten Studio" /></picture></div>
+      <div className="hero-photo" data-parallax="" data-parallax-speed=".018"><picture><source media="(max-width: 720px)" srcSet={asset1}/><img src={asset0} alt={t('therapeutin_vollstandig_sichtbar_an_einer')} /></picture></div>
       <div className="hero-content" data-reveal="">
-        <p className="eyebrow">IMT Balance · Massage in Hildesheim</p>
-        <h1 className="gold-text" id="hero-title">Zeit für dich.</h1>
-        <p className="hero-lead">Ein ruhiger Ort für Massage, Regeneration und neues Wohlbefinden.</p>
-        <p className="hero-copy">Persönlich abgestimmte Anwendungen in einer Atmosphäre, in der du ankommen und loslassen kannst.</p>
-        <div className="actions"><a className="button-primary" href="#termin">Termin anfragen <span>↗</span></a><a className="button-secondary" href="#massagen">Massagen entdecken</a></div>
+        <p className="eyebrow">{t('imt_balance_massage_in_hildesheim')}</p>
+        <h1 className="gold-text" id="hero-title">{t('zeit_fur_dich')}</h1>
+        <p className="hero-lead">{t('ein_ruhiger_ort_fur_massage')}</p>
+        <p className="hero-copy">{t('personlich_abgestimmte_anwendungen_in_einer')}</p>
+        <div className="actions"><a className="button-primary" href="#termin">{t('termin_anfragen')}{' '}<span>↗</span></a><a className="button-secondary" href="#massagen">{t('massagen_entdecken')}</a></div>
       </div>
       <SectionWave id="hero" d="M0 42C180 8 330 78 520 45S850 12 1035 48s250 18 405-7" />
     </section>
@@ -609,20 +613,20 @@ function ServiceRail() {
   return (
     <section className="section services" id="massagen">
       <div className="section-inner">
-        <header className="section-head" data-reveal=""><h2 className="gold-text">Massagen &amp; Preise</h2></header>
+        <header className="section-head" data-reveal=""><h2 className="gold-text">{t('massagen_preise')}</h2></header>
         <div className="service-viewport" ref={viewport} onPointerDown={beginDrag}
           onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
           <div className="service-track" id="service-slides" data-dragging={drag !== null}
             style={{ '--slide-offset': `${slide * -100}%`, '--drag-offset': `${drag ?? 0}px` } as CSSProperties}>
           {serviceGroups.map((group, index) => (
-            <article key={group.title} className="glass-card" inert={mobile && slide !== index} tabIndex={mobile ? undefined : 0} data-active="false">
+            <article key={group.titleKey} className="glass-card" inert={mobile && slide !== index} tabIndex={mobile ? undefined : 0} data-active="false">
               <div className="service-image" data-parallax="" data-parallax-speed=".03" style={{ '--slice-x': `${index * 100 / 3}%` } as CSSProperties} aria-hidden="true" />
               <div className="service-content">
-                <h3>{group.title.replace('körpermassagen', 'körper\u00admassagen')}</h3>
+                <h3>{t(group.titleKey).replace('körpermassagen', 'körper\u00admassagen')}</h3>
                 <dl className="service-prices">
                   {group.ids.map(id => {
                     const service = services[id];
-                    return <div key={id}><dt>{service.de}</dt><dd>{service.minutes} Min. · {service.price} €</dd></div>;
+                    return <div key={id}><dt>{service.de}</dt><dd>{service.minutes} {t('minutes')} · {service.price} €</dd></div>;
                   })}
                 </dl>
               </div>
@@ -631,12 +635,12 @@ function ServiceRail() {
           </div>
         </div>
         <div className="service-controls">
-          <button type="button" aria-label="Vorherige Karte" aria-controls="service-slides" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>‹</button>
-          <span aria-label={`Karte ${slide + 1} von ${serviceGroups.length}`}>{slide + 1} / {serviceGroups.length}</span>
-          <button type="button" aria-label="Nächste Karte" aria-controls="service-slides" disabled={slide === lastService} onClick={() => setSlide(slide + 1)}>›</button>
-          {!reducedMotion && <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Abspielen' : 'Pause'}</button>}
+          <button type="button" aria-label={t('vorherige_karte')} aria-controls="service-slides" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>‹</button>
+          <span aria-label={t('slide_position').replace('{current}', String(slide + 1)).replace('{total}', String(serviceGroups.length))}>{slide + 1} / {serviceGroups.length}</span>
+          <button type="button" aria-label={t('nachste_karte')} aria-controls="service-slides" disabled={slide === lastService} onClick={() => setSlide(slide + 1)}>›</button>
+          {!reducedMotion && <button type="button" onClick={() => setPaused(!paused)}>{paused ? t('resume') : t('pause')}</button>}
         </div>
-        <p className="loyalty-note"><strong>Treuebonus</strong> · Jede 10. Massage ist gratis. Der Bonus gilt für alle Massagearten.</p>
+        <p className="loyalty-note"><strong>{t('treuebonus')}</strong>{' '}{t('jede_10_massage_ist_gratis')}</p>
       </div>
       <SectionWave id="services" d="M0 52C230 5 390 88 590 48s320-30 490 5 235 16 360-8" />
     </section>
@@ -647,8 +651,8 @@ function AboutTherapist() {
   return (
     <section className="section about" id="ueber">
       <div className="section-inner about-grid">
-        <figure className="portrait-card" data-reveal="left"><img src={studioImage('portrait')} alt="Inhaberin von IMT Balance an der Massageliege" loading="lazy" decoding="async"/><figcaption className="portrait-caption"><strong>Persönlich für dich da.</strong><span>IMT Balance</span></figcaption></figure>
-        <div className="about-copy" data-reveal="right"><p className="section-kicker">Über mich</p><h2 className="gold-text">Persönliche Massage&shy;begleitung in Hildesheim</h2><p>Jede Massage beginnt mit einem kurzen Gespräch. So entsteht eine Anwendung, die sich an deinen Wünschen, deiner bevorzugten Intensität und deinem persönlichen Wohlbefinden orientiert.</p><div className="credentials"><div className="credential"><i>✦</i><span><b>Persönlicher Ansatz</b><small>Zeit für ein ruhiges Vorgespräch</small></span><em>01</em></div><div className="credential"><i>◇</i><span><b>Ausbildungen</b><small>Platzhalter — später ergänzen</small></span><em>02</em></div><div className="credential"><i>✧</i><span><b>Zertifikate</b><small>Platzhalter — später ergänzen</small></span><em>03</em></div></div><a className="button-secondary" href="#termin">Kennenlernen &amp; anfragen</a></div>
+        <figure className="portrait-card" data-reveal="left"><img src={studioImage('portrait')} alt={t('inhaberin_von_imt_balance_an')} loading="lazy" decoding="async"/><figcaption className="portrait-caption"><strong>{t('personlich_fur_dich_da')}</strong><span>IMT Balance</span></figcaption></figure>
+        <div className="about-copy" data-reveal="right"><p className="section-kicker">{t('uber_mich')}</p><h2 className="gold-text">{t('personliche_massagebegleitung_in_hildesheim')}</h2><p>{t('jede_massage_beginnt_mit_einem')}</p><div className="credentials"><div className="credential"><i>✦</i><span><b>{t('personlicher_ansatz')}</b><small>{t('zeit_fur_ein_ruhiges_vorgesprach')}</small></span><em>01</em></div><div className="credential"><i>◇</i><span><b>{t('ausbildungen')}</b><small>{t('platzhalter_spater_erganzen')}</small></span><em>02</em></div><div className="credential"><i>✧</i><span><b>{t('zertifikate')}</b><small>{t('platzhalter_spater_erganzen')}</small></span><em>03</em></div></div><a className="button-secondary" href="#termin">{t('kennenlernen_anfragen')}</a></div>
       </div>
     </section>
   );
@@ -657,7 +661,7 @@ function AboutTherapist() {
 function AppointmentRitual() {
   return (
     <section className="section ritual">
-      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Dein Termin</p><h2 className="gold-text">So beginnt deine Auszeit.</h2></header><div className="ritual-grid"><div className="ritual-visual" data-reveal="left"><img src={asset5} alt="Vorbereitete Massageliege mit Handtüchern und warmem Licht" loading="lazy" decoding="async"/><p className="ritual-note">Eine ruhige, vorbereitete Atmosphäre — die Anwendung und Intensität werden vorher gemeinsam abgestimmt.</p></div><div className="steps"><article className="step" data-reveal="right"><strong><span>01</span>Ankommen</strong><p>Ein ruhiger Moment, um Wünsche und Intensität zu besprechen.</p></article><article className="step" data-reveal="right"><strong><span>02</span>Abstimmen</strong><p>Wir wählen gemeinsam eine passende Anwendung und Dauer.</p></article><article className="step" data-reveal="right"><strong><span>03</span>Loslassen</strong><p>Warme Atmosphäre, sanfte Übergänge und Zeit nur für dich.</p></article></div></div></div>
+      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">{t('dein_termin')}</p><h2 className="gold-text">{t('so_beginnt_deine_auszeit')}</h2></header><div className="ritual-grid"><div className="ritual-visual" data-reveal="left"><img src={asset5} alt={t('vorbereitete_massageliege_mit_handtuchern_und')} loading="lazy" decoding="async"/><p className="ritual-note">{t('eine_ruhige_vorbereitete_atmosphare_die')}</p></div><div className="steps"><article className="step" data-reveal="right"><strong><span>01</span>{t('ankommen')}</strong><p>{t('ein_ruhiger_moment_um_wunsche')}</p></article><article className="step" data-reveal="right"><strong><span>02</span>{t('abstimmen')}</strong><p>{t('wir_wahlen_gemeinsam_eine_passende')}</p></article><article className="step" data-reveal="right"><strong><span>03</span>{t('loslassen')}</strong><p>{t('warme_atmosphare_sanfte_ubergange_und')}</p></article></div></div></div>
     </section>
   );
 }
@@ -666,16 +670,16 @@ function AtmosphereGallery() {
   return (
     <section className="section gallery" id="atmosphaere">
       <div className="section-inner">
-        <header className="section-head" data-reveal=""><p className="section-kicker">Ein Ort zum Ankommen</p><h2 className="gold-text">Massagestudio in Hildesheim</h2><p>Warme Materialien, gedämpftes Licht und bewusst ausgewählte Details.</p></header>
+        <header className="section-head" data-reveal=""><p className="section-kicker">{t('ein_ort_zum_ankommen')}</p><h2 className="gold-text">{t('massagestudio_in_hildesheim')}</h2><p>{t('warme_materialien_gedampftes_licht_und')}</p></header>
         <div className="gallery-grid">
-          <figure data-reveal="left"><img data-parallax="" data-parallax-speed=".018" src={asset4} alt="Massageraum mit Liege, Sessel und blauem Licht" loading="lazy" decoding="async" /><figcaption>Der Praxisraum</figcaption></figure>
-          <figure data-reveal=""><img data-parallax="" data-parallax-speed=".02" src={asset5} alt="Vorbereitete Massageliege mit Handtüchern" loading="lazy" decoding="async" /><figcaption>Bereit zum Entspannen</figcaption></figure>
-          <figure data-reveal="right"><img data-parallax="" data-parallax-speed=".018" src={studioImage('details')} alt="Regal mit Handtüchern, Pflanzen und warmem Licht" loading="lazy" decoding="async" /><figcaption>Warme Details</figcaption></figure>
+          <figure data-reveal="left"><img data-parallax="" data-parallax-speed=".018" src={asset4} alt={t('massageraum_mit_liege_sessel_und')} loading="lazy" decoding="async" /><figcaption>{t('der_praxisraum')}</figcaption></figure>
+          <figure data-reveal=""><img data-parallax="" data-parallax-speed=".02" src={asset5} alt={t('vorbereitete_massageliege_mit_handtuchern')} loading="lazy" decoding="async" /><figcaption>{t('bereit_zum_entspannen')}</figcaption></figure>
+          <figure data-reveal="right"><img data-parallax="" data-parallax-speed=".018" src={studioImage('details')} alt={t('regal_mit_handtuchern_pflanzen_und')} loading="lazy" decoding="async" /><figcaption>{t('warme_details')}</figcaption></figure>
         </div>
         <div className="facade-gallery" data-reveal="">
-          <figure><img src={studioImage('street')} alt="Straßenansicht am Schaufenster von IMT Balance" loading="lazy" decoding="async" /></figure>
-          <figure><img src={studioImage('front')} alt="Schaufenster von IMT Balance an der Heinrichstraße" loading="lazy" decoding="async" /></figure>
-          <figure><img src={studioImage('sign')} alt="Goldener IMT-Balance-Schriftzug im Schaufenster" loading="lazy" decoding="async" /></figure>
+          <figure><img src={studioImage('street')} alt={t('strassenansicht_am_schaufenster_von_imt')} loading="lazy" decoding="async" /></figure>
+          <figure><img src={studioImage('front')} alt={t('schaufenster_von_imt_balance_an')} loading="lazy" decoding="async" /></figure>
+          <figure><img src={studioImage('sign')} alt={t('goldener_imt_balance_schriftzug_im')} loading="lazy" decoding="async" /></figure>
         </div>
       </div>
     </section>
@@ -685,11 +689,11 @@ function AtmosphereGallery() {
 function FaqAccordion() {
   return (
     <section className="section faq" id="faq">
-      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">Gut vorbereitet</p><h2 className="gold-text">Häufige Fragen zur Massage</h2></header><div className="faq-list" data-reveal="">
-        <article className="faq-item" data-open="true"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="true"><span>Wie bereite ich mich auf den Termin vor?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Komm am besten ein paar Minuten früher und trage bequeme Kleidung. Alles Weitere besprechen wir vor Ort in Ruhe.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Welche Massage passt zu mir?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Das klären wir gemeinsam in einem kurzen Vorgespräch. Deine Wünsche und die gewünschte Intensität stehen dabei im Mittelpunkt.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Wie kann ich bezahlen?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Die verfügbaren Zahlungsarten werden vor der verbindlichen Terminbestätigung transparent mitgeteilt.</p></div></div></div></article>
-        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>Kann ich meinen Termin verschieben?</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>Ja. Melde dich bitte möglichst frühzeitig, damit wir gemeinsam einen neuen Termin finden können.</p></div></div></div></article>
+      <div className="section-inner"><header className="section-head" data-reveal=""><p className="section-kicker">{t('gut_vorbereitet')}</p><h2 className="gold-text">{t('haufige_fragen_zur_massage')}</h2></header><div className="faq-list" data-reveal="">
+        <article className="faq-item" data-open="true"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="true"><span>{t('wie_bereite_ich_mich_auf')}</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>{t('komm_am_besten_ein_paar')}</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>{t('welche_massage_passt_zu_mir')}</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>{t('das_klaren_wir_gemeinsam_in')}</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>{t('wie_kann_ich_bezahlen')}</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>{t('die_verfugbaren_zahlungsarten_werden_vor')}</p></div></div></div></article>
+        <article className="faq-item" data-open="false"><div className="faq-shell"><button className="faq-question" type="button" aria-expanded="false"><span>{t('kann_ich_meinen_termin_verschieben')}</span><span className="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M4 10H16M10 4V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></span></button><div className="faq-answer"><div><p>{t('ja_melde_dich_bitte_moglichst')}</p></div></div></div></article>
       </div></div>
     </section>
   );
@@ -701,25 +705,26 @@ function BookingSection() {
     <section className="section booking" id="termin">
       <div className="section-inner">
         <header className="section-head" data-reveal="">
-          <p className="section-kicker">Unverbindliche Anfrage</p><h2 className="gold-text">Dein Wunschtermin.</h2>
-          <p>Wähle Datum, Zeitfenster und Kontaktweg. Das Studio bestätigt deinen Termin persönlich.</p>
+          <p className="section-kicker">{t('unverbindliche_anfrage')}</p><h2 className="gold-text">{t('dein_wunschtermin')}</h2>
+          <p>{t('wahle_datum_zeitfenster_und_kontaktweg')}</p>
         </header>
         <div className="booking-grid">
           <div className="booking-card" data-reveal="left"><BookingForm /></div>
           <div className="contact-card" data-reveal="right">
             <div className="map">
               {mapVisible
-                ? <iframe title="OpenStreetMap: Eingang an der Heinrichstraße" src="https://www.openstreetmap.org/export/embed.html?bbox=9.955770%2C52.161845%2C9.958770%2C52.163445&amp;layer=mapnik&amp;marker=52.162645%2C9.957270" />
-                : <><img src={studioImage('front')} alt="IMT Balance von der Heinrichstraße aus gesehen" loading="lazy" decoding="async" /><button className="button-primary map-toggle" onClick={() => setMapVisible(true)} type="button">Karte laden</button></>}
+                ? <iframe title={t('openstreetmap_eingang_an_der_heinrichstrasse')} src="https://www.openstreetmap.org/export/embed.html?bbox=9.955770%2C52.161845%2C9.958770%2C52.163445&amp;layer=mapnik&amp;marker=52.162645%2C9.957270" />
+                : <><img src={studioImage('front')} alt={t('imt_balance_von_der_heinrichstrasse')} loading="lazy" decoding="async" /><button className="button-primary map-toggle" onClick={() => setMapVisible(true)} type="button">{t('karte_laden')}</button></>}
             </div>
             <div className="entrance-details">
               <strong>Heinrichstraße 26, 31137 Hildesheim</strong>
-              <p>Der Eingang liegt direkt an der Heinrichstraße auf der Straßenseite. Orientiere dich am Schaufenster mit dem goldenen IMT-Balance-Schriftzug.</p>
+              <p>{t('der_eingang_liegt_direkt_an')}</p>
               <div className="contact-details">
-                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=52.162645%2C9.95727&amp;travelmode=walking" target="_blank" rel="noreferrer">Fußweg zum Eingang ↗</a>
-                <a href="https://maps.app.goo.gl/YARCU6H6Zx7amFeE9" target="_blank" rel="noreferrer">Eingang in Street View ↗</a>
-                <a href="https://maps.app.goo.gl/z3KP3i9Vg2FQBB1X9" target="_blank" rel="noreferrer">Eingang auf Google Maps ↗</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=52.162645%2C9.95727&amp;travelmode=walking" target="_blank" rel="noreferrer">{t('fussweg_zum_eingang')}</a>
+                <a href="https://maps.app.goo.gl/YARCU6H6Zx7amFeE9" target="_blank" rel="noreferrer">{t('eingang_in_street_view')}</a>
+                <a href="https://maps.app.goo.gl/z3KP3i9Vg2FQBB1X9" target="_blank" rel="noreferrer">{t('eingang_auf_google_maps')}</a>
                 <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp · 0175 3591969 ↗</a>
+                <a href="sms:+491753591969">{t('sms_contact')}</a>
               </div>
             </div>
           </div>
@@ -731,13 +736,13 @@ function BookingSection() {
 
 function Footer() {
   return (
-    <footer><div className="footer-inner"><div><b>IMT Balance · Hildesheim</b><br/>Massage · Entspannung · Wohlbefinden</div><nav className="footer-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href={instagramProfile} target="_blank" rel="noreferrer">Instagram ↗</a><a href="#cookie-settings" data-cookie-open="">Cookie-Einstellungen</a></nav></div><DeveloperCredit /></footer>
+    <footer><div className="footer-inner"><div><b>{t('imt_balance_hildesheim')}</b><br/>{t('massage_entspannung_wohlbefinden')}</div><nav className="footer-links"><a href={localizedHref("/impressum")}>{t('impressum')}</a><a href={localizedHref("/datenschutz")}>{t('datenschutz')}</a><a href={instagramProfile} target="_blank" rel="noreferrer">Instagram ↗</a><a href="#cookie-settings" data-cookie-open="">{t('cookie_einstellungen')}</a></nav></div><DeveloperCredit /></footer>
   );
 }
 
 function AudioAndCookies() {
   return (
-    <><button className="sound-toggle" type="button" aria-label="Entspannungsmusik abspielen" aria-pressed="false">♪</button><audio id="background-audio" src={asset2} preload="auto" loop /><div className="cookie" id="cookie-settings" role="dialog" aria-label="Cookie-Einstellungen" data-hidden="false"><p>Wir verwenden notwendige Cookies. Die Entspannungsmusik kann jederzeit über die Noten-Taste pausiert werden.</p><div className="cookie-actions"><button type="button" data-cookie="accept">Alle akzeptieren</button><button type="button" data-cookie="necessary">Nur notwendige</button></div></div></>
+    <><button className="sound-toggle" type="button" aria-label={t('entspannungsmusik_abspielen')} aria-pressed="false">♪</button><audio id="background-audio" src={asset2} preload="auto" loop /><div className="cookie" id="cookie-settings" role="dialog" aria-label={t('cookie_einstellungen')} data-hidden="false"><p>{t('wir_verwenden_notwendige_cookies_die')}</p><div className="cookie-actions"><button type="button" data-cookie="accept">{t('alle_akzeptieren')}</button><button type="button" data-cookie="necessary">{t('nur_notwendige')}</button></div></div></>
   );
 }
 
@@ -752,7 +757,7 @@ function useConceptInteractions() {
     const setMenu = (open: boolean) => {
       body.dataset.menuOpen = String(open);
       menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      menuButton.setAttribute('aria-label', open ? t('close_menu') : t('menu_offnen'));
       menu.setAttribute('aria-hidden', String(!open));
       menu.inert = !open;
     };
@@ -886,7 +891,7 @@ function useConceptInteractions() {
     let starting = false;
     const updateSound = (playing: boolean, blocked = false) => {
       sound.setAttribute('aria-pressed', String(playing));
-      sound.setAttribute('aria-label', playing ? 'Entspannungsmusik pausieren' : 'Entspannungsmusik abspielen');
+      sound.setAttribute('aria-label', playing ? t('pause_music') : t('entspannungsmusik_abspielen'));
       sound.dataset.blocked = String(blocked);
     };
     const startAudio = async () => {
@@ -947,5 +952,5 @@ function useConceptInteractions() {
 
 export function ConceptPage() {
   useConceptInteractions();
-  return <><ConceptStyle /><a className="skip" href="#main">Direkt zum Inhalt</a><Header /><FullscreenMenu /><main id="main"><Hero /><ServiceRail /><AboutTherapist /><AppointmentRitual /><AtmosphereGallery /><FaqAccordion /><BookingSection /></main><Footer /><AudioAndCookies /></>;
+  return <><ConceptStyle /><a className="skip" href="#main">{t('direkt_zum_inhalt')}</a><Header /><FullscreenMenu /><main id="main"><Hero /><ServiceRail /><AboutTherapist /><AppointmentRitual /><AtmosphereGallery /><FaqAccordion /><BookingSection /></main><Footer /><AudioAndCookies /></>;
 }

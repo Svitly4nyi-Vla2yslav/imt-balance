@@ -1,3 +1,5 @@
+import { localizedHref, t } from './locales';
+import { LanguageSwitch } from './LanguageSwitch';
 import { DeveloperCredit } from './DeveloperCredit';
 import * as S from './LegalPage.styled';
 
@@ -10,14 +12,15 @@ export function LegalPage({ kind }: LegalPageProps) {
   return (
     <S.Page>
       <S.Header>
-        <S.Brand href={import.meta.env.BASE_URL}><S.Logo><img src={asset('media/images/brand-seal.svg')} alt="IMT Balance" width={72} height={72} /></S.Logo><S.Wordmark>IMT <span>BALANCE</span></S.Wordmark></S.Brand>
-        <S.BackLink href={import.meta.env.BASE_URL}>Zur Startseite</S.BackLink>
+        <S.Brand href={localizedHref(import.meta.env.BASE_URL)}><S.Logo><img src={asset('media/images/brand-seal.svg')} alt="IMT Balance" width={72} height={72} /></S.Logo><S.Wordmark>IMT <span>BALANCE</span></S.Wordmark></S.Brand>
+        <LanguageSwitch />
+        <S.BackLink href={localizedHref(import.meta.env.BASE_URL)}>{t('zur_startseite')}</S.BackLink>
       </S.Header>
       <S.Content>
-        <S.Eyebrow>Rechtliche Informationen</S.Eyebrow>
-        <h1>{privacy ? 'Datenschutz' : 'Impressum'}</h1>
+        <S.Eyebrow>{t('rechtliche_informationen')}</S.Eyebrow>
+        <h1>{privacy ? t('datenschutz') : t('impressum')}</h1>
         {privacy ? <PrivacyContent /> : <ImprintContent />}
-        <a href={import.meta.env.BASE_URL}>← Zurück zu IMT Balance</a>
+        <a href={localizedHref(import.meta.env.BASE_URL)}>{t('zuruck_zu_imt_balance')}</a>
       </S.Content>
       <S.Footer><p>© {new Date().getFullYear()} IMT Balance · Hildesheim</p><DeveloperCredit /></S.Footer>
     </S.Page>
@@ -25,7 +28,7 @@ export function LegalPage({ kind }: LegalPageProps) {
 }
 
 function StudioAddress() {
-  return <>Irina Pavlenko<br />IMT Balance<br />Heinrichstraße 26<br />31137 Hildesheim<br />Deutschland</>;
+  return <>Irina Pavlenko<br />IMT Balance<br />Heinrichstraße 26<br />31137 Hildesheim<br />{t('deutschland')}</>;
 }
 
 function StudioPhone() {
@@ -34,15 +37,15 @@ function StudioPhone() {
 
 function ImprintContent() {
   return <>
-    <p><strong>Angaben gemäß § 5 DDG</strong></p>
+    <p><strong>{t('angaben_gemass_5_ddg')}</strong></p>
     <p><StudioAddress /></p>
-    <h2>Kontakt</h2>
-    <p>Telefon: <StudioPhone /></p>
-    <h2>Verantwortlich für den Inhalt</h2>
+    <h2>{t('kontakt')}</h2>
+    <p>{t('telefon')}{' '}<StudioPhone /></p>
+    <h2>{t('verantwortlich_fur_den_inhalt')}</h2>
     <p><StudioAddress /></p>
   </>;
 }
 
 function PrivacyContent() {
-  return <><p><strong>Verantwortliche Stelle</strong><br /><StudioAddress /><br />Telefon: <StudioPhone /></p><h2>Hosting und Serverprotokolle</h2><p>Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten, um die Website auszuliefern und die Sicherheit des Betriebs zu gewährleisten.</p><h2>Terminanfrage über WhatsApp und Instagram</h2><p>Die Website verarbeitet die Formulareingaben im Browser. Bei WhatsApp wird der vorbereitete Text an WhatsApp übergeben. Bei Instagram kannst du den Text aus der Zwischenablage in den Chat einfügen. Die Anfrage sendest du selbst im jeweiligen Dienst. Dort gelten die Datenschutzinformationen des jeweiligen Anbieters.</p><h2>Externe Dienste</h2><p>Die Karte von OpenStreetMap wird erst nach Auswahl von „Karte laden“ eingebettet. Links zu Google Maps und den Messenger-Diensten öffnen externe Angebote.</p><h2>Ihre Rechte</h2><p>Im Rahmen der gesetzlichen Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.</p></>;
+  return <><p><strong>{t('verantwortliche_stelle')}</strong><br /><StudioAddress /><br />{t('telefon')}{' '}<StudioPhone /></p><h2>{t('hosting_und_serverprotokolle')}</h2><p>{t('beim_aufruf_dieser_website_verarbeitet')}</p><h2>{t('terminanfrage_uber_whatsapp_und_instagram')}</h2><p>{t('die_website_verarbeitet_die_formulareingaben')}</p><h2>{t('externe_dienste')}</h2><p>{t('die_karte_von_openstreetmap_wird')}</p><h2>{t('ihre_rechte')}</h2><p>{t('im_rahmen_der_gesetzlichen_voraussetzungen')}</p></>;
 }

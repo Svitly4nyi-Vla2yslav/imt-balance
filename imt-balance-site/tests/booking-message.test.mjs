@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { buildBookingMessage, detectLanguage, serviceGroups, services, whatsapp } from '../src/bookingMessage.ts';
+import { buildSmsLink, buildBookingMessage, detectLanguage, serviceGroups, services, whatsapp } from '../src/bookingMessage.ts';
 
 assert.equal(detectLanguage('Guten Tag, ich möchte einen Termin.'), 'de');
 assert.equal(detectLanguage('Привіт, хочу записатися на масаж.'), 'uk');
@@ -34,3 +34,6 @@ assert.deepEqual(menu.map(id => [services[id].minutes, services[id].price]), [
   [60, 70], [60, 70], [60, 70], [60, 70], [60, 70],
   [50, 60], [30, 40], [30, 40], [30, 40], [30, 20],
 ]);
+
+assert.equal(buildSmsLink('Тест & +', false), 'sms:+491753591969?body=%D0%A2%D0%B5%D1%81%D1%82%20%26%20%2B');
+assert.equal(buildSmsLink('Test', true), 'sms:+491753591969&body=Test');
