@@ -1,4 +1,5 @@
 export default {
+  "faq_nav": "Вопросы",
   "imt_balance_startseite": "Главная страница IMT Balance",
   "massage_hildesheim": "МАССАЖ · ХИЛЬДЕСХАЙМ",
   "hauptnavigation": "Основная навигация",

@@ -1,4 +1,4 @@
-import { localizedHref, t } from './locales';
+import { locale, localizedHref, t } from './locales';
 import { LanguageSwitch } from './LanguageSwitch';
 import { DeveloperCredit } from './DeveloperCredit';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
@@ -473,7 +473,7 @@ function Header() {
     <div className="header-actions">
       <LanguageSwitch />
       <nav className="desktop-nav" aria-label={t('hauptnavigation')}>
-        <a href="#massagen">{t('massagen')}</a><a href="#ueber">{t('uber_mich')}</a><a href="#atmosphaere">{t('atmosphare')}</a><a href="#faq">FAQ</a><a className="button-secondary" href="#termin">{t('termin_anfragen')}</a>
+        <a href="#massagen">{t('massagen')}</a><a href="#ueber">{t('uber_mich')}</a><a href="#atmosphaere">{t('atmosphare')}</a><a href="#faq">{t('faq_nav')}</a><a className="button-secondary" href="#termin">{t('termin_anfragen')}</a>
       </nav>
       <button className="menu-button" type="button" aria-label={t('menu_offnen')} aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
@@ -489,7 +489,7 @@ function FullscreenMenu() {
       <a href="#massagen"><span>01</span>{t('massagen')}</a>
       <a href="#ueber"><span>02</span>{t('uber_mich')}</a>
       <a href="#atmosphaere"><span>03</span>{t('atmosphare')}</a>
-      <a href="#faq"><span>04</span>FAQ</a>
+      <a href="#faq"><span>04</span>{t('faq_nav')}</a>
       <a href="#termin"><span>05</span>{t('termin')}</a>
     </nav>
     <div className="menu-meta"><span>{t('hildesheim')}</span><span>{t('moso_1021_uhr')}</span></div>
@@ -626,7 +626,7 @@ function ServiceRail() {
                 <dl className="service-prices">
                   {group.ids.map(id => {
                     const service = services[id];
-                    return <div key={id}><dt>{service.de}</dt><dd>{service.minutes} {t('minutes')} · {service.price} €</dd></div>;
+                    return <div key={id}><dt>{service[locale]}</dt><dd>{service.minutes} {t('minutes')} · {service.price} €</dd></div>;
                   })}
                 </dl>
               </div>
